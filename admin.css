@@ -1,619 +1,941 @@
-h1 {
-	line-height: 1.3;
-}
+/* WPMail.io admin — scoped to .wpmail-admin so WP core and other plugins stay untouched. */
 
-.wpio-disclosure {
-	max-width: 720px;
-	color: #50575e;
-	font-size: 13px;
+.wpmail-admin {
+	--wpmail-primary: #2563eb;
+	--wpmail-primary-hover: #1d4ed8;
+	--wpmail-surface: #ffffff;
+	--wpmail-border: #e2e8f0;
+	--wpmail-text: #0f172a;
+	--wpmail-muted: #64748b;
+	--wpmail-success: #059669;
+	--wpmail-success-bg: #ecfdf5;
+	--wpmail-warning: #b45309;
+	--wpmail-warning-bg: #fffbeb;
+	--wpmail-error: #dc2626;
+	--wpmail-error-bg: #fef2f2;
+	--wpmail-radius: 8px;
+	--wpmail-input-radius: 6px;
+	--wpmail-font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+	color: var(--wpmail-text);
+	font-family: var(--wpmail-font);
+	font-size: 14px;
 	line-height: 1.5;
-}
-
-.wpio-disclosure a {
-	white-space: nowrap;
-}
-
-.wpio-network-note {
-	font-weight: 600;
-	color: #1d2327;
-}
-
-.wpio-panel {
-	border: 1px solid #000;
-	border-radius: 5px;
-	background: white;
-	float: left;
-}
-
-.wpio-panel-title {
-	background: lightgray;
-	border-radius: 5px 5px 0 0;
-	padding: 10px 15px;
-	font-weight: bold;
-	font-size: 1.3em;
-	border-bottom: 1px solid #807c7c;
-	text-align: center;
-}
-
-.wpio-panel-body {
-	padding: 15px;
-}
-
-input.wpio-input,
-select.wpio-input,
-textarea.wpio-input {
-	width: 100%;
-	max-width: none;
-	padding: 8px;
+	max-width: 100%;
 	box-sizing: border-box;
 }
 
-#wpio_settings_form .wpio-settings-field-row,
-#wpio_settings_form .wpio-settings-status-row,
-#wpio_settings_form .wpio-settings-actions-row {
+.wpmail-admin *,
+.wpmail-admin *::before,
+.wpmail-admin *::after {
+	box-sizing: border-box;
+}
+
+.wpmail-admin .wpmail-icon,
+.wpmail-admin .wpmail-icon svg,
+.wpmail-admin .wpio-btn-icon,
+.wpmail-admin .wpio-btn-icon svg,
+.wpmail-admin .wpio-inline-icon,
+.wpmail-admin .wpio-inline-icon svg {
+	display: inline-block;
+	vertical-align: middle;
+	flex: 0 0 auto;
+	line-height: 0;
+}
+
+.wpmail-admin .wpmail-icon svg,
+.wpmail-admin .wpio-btn-icon svg,
+.wpmail-admin .wpio-inline-icon svg {
+	display: block;
+}
+
+/* ----- Header ----- */
+
+.wpmail-admin .wpmail-page-header {
+	margin: 0 0 16px;
+}
+
+.wpmail-admin .wpmail-page-title {
+	margin: 0 0 6px;
+	padding: 0;
+	font-family: var(--wpmail-font);
+	font-size: 28px;
+	font-weight: 700;
+	letter-spacing: -0.02em;
+	line-height: 1.2;
+	color: var(--wpmail-text);
+}
+
+.wpmail-admin .wpmail-page-subtitle {
+	margin: 0;
+	font-size: 14px;
+	font-weight: 400;
+	line-height: 1.5;
+	color: var(--wpmail-muted);
+	max-width: 720px;
+}
+
+.wpmail-admin .wpmail-page-subtitle a {
+	color: var(--wpmail-primary);
+	white-space: nowrap;
+	text-decoration: none;
+}
+
+.wpmail-admin .wpmail-page-subtitle a:hover {
+	text-decoration: underline;
+}
+
+.wpmail-admin .wpio-network-note {
+	margin: 0 0 16px;
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--wpmail-text);
+}
+
+/* ----- Status bar ----- */
+
+.wpmail-admin .wpmail-status-bar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: stretch;
+	gap: 0;
+	margin: 0 0 20px;
+	padding: 14px 8px;
+	background: var(--wpmail-surface);
+	border: 1px solid var(--wpmail-border);
+	border-radius: var(--wpmail-radius);
+	box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.wpmail-admin .wpmail-status-item {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	flex: 1 1 140px;
+	min-width: 120px;
+	padding: 4px 18px;
+	position: relative;
+}
+
+.wpmail-admin .wpmail-status-item:not(:last-child)::after {
+	content: "";
+	position: absolute;
+	top: 6px;
+	right: 0;
+	bottom: 6px;
+	width: 1px;
+	background: var(--wpmail-border);
+}
+
+.wpmail-admin .wpmail-status-icon {
+	flex: 0 0 auto;
+	width: 20px;
+	height: 20px;
+	color: var(--wpmail-muted);
+}
+
+.wpmail-admin .wpmail-status-icon.is-accent {
+	color: var(--wpmail-primary);
+}
+
+.wpmail-admin .wpmail-status-icon.is-success {
+	color: var(--wpmail-success);
+}
+
+.wpmail-admin .wpmail-status-icon.is-muted {
+	color: var(--wpmail-muted);
+}
+
+.wpmail-admin .wpmail-status-copy {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+}
+
+.wpmail-admin .wpmail-status-label {
+	font-size: 13px;
+	font-weight: 500;
+	line-height: 1.3;
+	color: var(--wpmail-muted);
+	text-transform: none;
+	letter-spacing: 0;
+}
+
+.wpmail-admin .wpmail-status-value {
+	font-size: 16px;
+	font-weight: 700;
+	line-height: 1.35;
+	color: var(--wpmail-text);
+	word-break: break-word;
+}
+
+.wpmail-admin .wpmail-status-value.is-success {
+	color: var(--wpmail-success);
+}
+
+.wpmail-admin .wpmail-status-value.is-warning {
+	color: var(--wpmail-warning);
+}
+
+.wpmail-admin .wpmail-status-value.is-error {
+	color: var(--wpmail-error);
+}
+
+/* ----- Layout grid ----- */
+
+.wpmail-admin .wpmail-main-grid {
+	display: grid;
+	grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+	gap: 16px;
+	margin: 0 0 20px;
+	align-items: start;
+}
+
+@media screen and (max-width: 1100px) {
+	.wpmail-admin .wpmail-main-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.wpmail-admin .wpmail-status-item:not(:last-child)::after {
+		display: none;
+	}
+}
+
+/* ----- Panels ----- */
+
+.wpmail-admin .wpio-panel {
+	background: var(--wpmail-surface);
+	border: 1px solid var(--wpmail-border);
+	border-radius: var(--wpmail-radius);
+	float: none;
+	width: 100%;
+	margin: 0;
+	box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.wpmail-admin .wpio-panel-title {
+	background: transparent;
+	border-radius: var(--wpmail-radius) var(--wpmail-radius) 0 0;
+	border-bottom: 1px solid var(--wpmail-border);
+	padding: 14px 20px;
+	font-weight: 700;
+	font-size: 16px;
+	line-height: 1.3;
+	text-align: left;
+	color: var(--wpmail-text);
+	letter-spacing: -0.01em;
+}
+
+.wpmail-admin .wpio-panel-body {
+	padding: 18px 20px 20px;
+}
+
+.wpmail-admin .wpio-recent-panel,
+.wpmail-admin .wpio-about-panel {
+	width: 100%;
+	float: none;
+}
+
+/* ----- Form fields ----- */
+
+.wpmail-admin #wpio_settings_form .wpio-settings-field-row,
+.wpmail-admin #wpio_settings_form .wpio-settings-status-row,
+.wpmail-admin #wpio_settings_form .wpio-settings-actions-row {
 	display: flex;
 	align-items: center;
 	clear: both;
 	min-width: 0;
 	overflow: visible;
-	margin: 0 0 8px;
+	margin: 0 0 12px;
 }
 
-#wpio_settings_form .wpio-settings-field-row:before,
-#wpio_settings_form .wpio-settings-field-row:after,
-#wpio_settings_form .wpio-settings-status-row:before,
-#wpio_settings_form .wpio-settings-status-row:after,
-#wpio_settings_form .wpio-settings-actions-row:before,
-#wpio_settings_form .wpio-settings-actions-row:after {
+.wpmail-admin #wpio_settings_form .wpio-settings-field-row:before,
+.wpmail-admin #wpio_settings_form .wpio-settings-field-row:after,
+.wpmail-admin #wpio_settings_form .wpio-settings-status-row:before,
+.wpmail-admin #wpio_settings_form .wpio-settings-status-row:after,
+.wpmail-admin #wpio_settings_form .wpio-settings-actions-row:before,
+.wpmail-admin #wpio_settings_form .wpio-settings-actions-row:after {
 	display: none;
 }
 
-#wpio_settings_form .wpio-settings-field-row > [class*='wpio-col-'],
-#wpio_settings_form .wpio-settings-status-row > [class*='wpio-col-'],
-#wpio_settings_form .wpio-settings-actions-row > [class*='wpio-col-'] {
-	float: none;
-	padding: 0 8px;
-	min-height: 0;
-}
-
-#wpio_settings_form .wpio-settings-label,
-#wpio_settings_form .wpio-settings-field-row > .wpio-col-3,
-#wpio_settings_form .wpio-settings-status-row > .wpio-col-3,
-#wpio_settings_form .wpio-settings-actions-row > .wpio-col-3 {
-	flex: 0 0 30%;
-	width: 30%;
-	max-width: 30%;
+.wpmail-admin #wpio_settings_form .wpio-settings-label {
+	flex: 0 0 36%;
+	width: 36%;
+	max-width: 36%;
+	padding: 0 16px 0 0;
 	text-align: right;
-	font-size: 1.05em;
-	line-height: 1.3;
-	padding-top: 0;
-	padding-bottom: 0;
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 1.35;
+	color: var(--wpmail-text);
 }
 
-#wpio_settings_form .wpio-settings-field-row > .wpio-col-7,
-#wpio_settings_form .wpio-settings-status-row > .wpio-col-7,
-#wpio_settings_form .wpio-settings-actions-row > .wpio-col-7 {
-	flex: 1 1 70%;
-	width: 70%;
-	max-width: 70%;
+.wpmail-admin #wpio_settings_form .wpio-settings-field {
+	flex: 1 1 64%;
+	width: 64%;
+	max-width: 64%;
 	min-width: 0;
 }
 
-#wpio_settings_form input.wpio-input,
-#wpio_settings_form select.wpio-input,
-#wpio_settings_form textarea.wpio-input {
-	display: block;
-	width: 100%;
-	max-width: none;
-	height: 36px;
-	margin: 0;
-	padding: 6px 10px;
-	box-sizing: border-box;
-}
-
-#wpio_settings_form select.wpio-input {
-	line-height: 1.3;
-	vertical-align: middle;
-}
-
-#wpio_settings_form .wpio-settings-status-row {
-	margin-bottom: 2px;
+.wpmail-admin #wpio_settings_form .wpio-settings-status-row {
+	margin-bottom: 4px;
 	align-items: flex-start;
 }
 
-#wpio_settings_form .wpio-settings-status-row + .wpio-settings-status-row {
-	margin-top: 0;
-	margin-bottom: 8px;
+.wpmail-admin #wpio_settings_form .wpio-settings-status-row + .wpio-settings-status-row {
+	margin-bottom: 12px;
 }
 
-.wpio-settings-status {
-	text-align: right;
-	font-weight: bold;
-	line-height: 1.35;
+.wpmail-admin #wpio_settings_form .wpio-settings-status-spacer {
+	flex: 0 0 36%;
+	width: 36%;
+	max-width: 36%;
+}
+
+.wpmail-admin .wpio-settings-status {
+	display: inline-flex;
+	align-items: flex-start;
+	gap: 8px;
+	flex: 1 1 64%;
+	text-align: left;
+	font-weight: 600;
+	font-size: 13px;
+	line-height: 1.45;
 	padding: 0;
 	margin: 0;
 }
 
-.wpio-settings-status-ok {
-	color: green;
+.wpmail-admin .wpio-settings-status .wpio-inline-icon {
+	margin-top: 1px;
 }
 
-.wpio-settings-status-warn {
-	color: orange;
+.wpmail-admin .wpio-settings-status-ok {
+	color: var(--wpmail-success);
 }
 
-.wpio-settings-actions {
+.wpmail-admin .wpio-settings-status-ok .wpio-inline-icon {
+	color: var(--wpmail-success);
+}
+
+.wpmail-admin .wpio-settings-status-warn {
+	color: var(--wpmail-warning);
+}
+
+.wpmail-admin input.wpio-input,
+.wpmail-admin select.wpio-input,
+.wpmail-admin textarea.wpio-input {
+	display: block;
+	width: 100%;
+	max-width: none;
+	height: 38px;
+	margin: 0;
+	padding: 6px 12px;
+	border: 1px solid var(--wpmail-border);
+	border-radius: var(--wpmail-input-radius);
+	background: #fff;
+	color: var(--wpmail-text);
+	font-family: var(--wpmail-font);
+	font-size: 14px;
+	line-height: 1.35;
+	box-shadow: none;
+}
+
+.wpmail-admin select.wpio-input {
+	line-height: 1.3;
+	vertical-align: middle;
+}
+
+.wpmail-admin input.wpio-input:focus,
+.wpmail-admin select.wpio-input:focus,
+.wpmail-admin textarea.wpio-input:focus {
+	border-color: var(--wpmail-primary);
+	box-shadow: 0 0 0 1px var(--wpmail-primary);
+	outline: none;
+}
+
+.wpmail-admin .wpio-gateway-hint {
+	font-size: 12px;
+	color: var(--wpmail-muted);
+	margin-top: 4px;
+}
+
+.wpmail-admin .wpio-input-with-toggle {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.wpmail-admin .wpio-input-with-toggle .wpio-input {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.wpmail-admin .wpio-reveal-toggle {
+	flex: 0 0 38px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 38px;
+	height: 38px;
+	min-width: 38px;
+	max-width: 38px;
+	padding: 0;
+	margin: 0;
+	border: 1px solid var(--wpmail-border);
+	border-radius: var(--wpmail-input-radius);
+	background: #fff;
+	color: var(--wpmail-muted);
+	cursor: pointer;
+	overflow: hidden;
+	line-height: 0;
+	box-shadow: none;
+}
+
+.wpmail-admin .wpio-reveal-toggle:hover,
+.wpmail-admin .wpio-reveal-toggle:focus {
+	border-color: var(--wpmail-primary);
+	color: var(--wpmail-primary);
+	outline: none;
+}
+
+.wpmail-admin .wpio-reveal-toggle .wpio-reveal-icon {
+	display: none;
+	align-items: center;
+	justify-content: center;
+	width: 18px;
+	height: 18px;
+	line-height: 0;
+}
+
+.wpmail-admin .wpio-reveal-toggle .wpio-reveal-icon-show {
+	display: inline-flex;
+}
+
+.wpmail-admin .wpio-reveal-toggle.is-revealed .wpio-reveal-icon-show {
+	display: none;
+}
+
+.wpmail-admin .wpio-reveal-toggle.is-revealed .wpio-reveal-icon-hide {
+	display: inline-flex;
+}
+
+.wpmail-admin .wpio-reveal-toggle .wpio-reveal-icon .wpmail-icon,
+.wpmail-admin .wpio-reveal-toggle .wpio-reveal-icon svg {
+	width: 18px;
+	height: 18px;
+}
+
+.wpmail-admin .wpio-settings-actions {
 	display: flex;
 	justify-content: flex-end;
 	align-items: center;
 	flex-wrap: wrap;
 	gap: 10px;
-	text-align: right;
-	margin-top: 4px;
+	width: 100%;
+	margin-top: 8px;
 }
 
-.wpio-settings-actions .wpio-btn {
+.wpmail-admin .wpio-settings-actions-row .wpio-settings-actions {
+	flex: 1 1 auto;
+}
+
+@media screen and (max-width: 782px) {
+	.wpmail-admin #wpio_settings_form .wpio-settings-field-row,
+	.wpmail-admin #wpio_settings_form .wpio-settings-status-row,
+	.wpmail-admin #wpio_settings_form .wpio-settings-actions-row {
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	.wpmail-admin #wpio_settings_form .wpio-settings-label,
+	.wpmail-admin #wpio_settings_form .wpio-settings-field,
+	.wpmail-admin #wpio_settings_form .wpio-settings-status-spacer,
+	.wpmail-admin .wpio-settings-status {
+		flex: 1 1 auto;
+		width: 100%;
+		max-width: none;
+		padding-right: 0;
+	}
+
+	.wpmail-admin #wpio_settings_form .wpio-settings-status-spacer {
+		display: none;
+	}
+
+	.wpmail-admin .wpio-settings-actions {
+		justify-content: stretch;
+	}
+
+	.wpmail-admin .wpio-settings-actions .wpio-btn,
+	.wpmail-admin .wpio-settings-actions .button {
+		flex: 1 1 auto;
+	}
+}
+
+/* ----- Buttons ----- */
+
+.wpmail-admin .wpio-btn,
+.wpmail-admin a.wpio-btn,
+.wpmail-admin button.wpio-btn,
+.wpmail-admin .button.wpio-btn {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	gap: 6px;
-	width: auto;
-	min-width: 140px;
-}
-
-.wpio-settings-actions .wpio-btn .dashicons {
-	width: 18px;
-	height: 18px;
-	font-size: 18px;
-	line-height: 1;
-	margin-top: 1px;
-}
-
-.wpio-btn,
-a.wpio-btn,
-button.wpio-btn {
-	display: inline-block;
+	gap: 8px;
 	box-sizing: border-box;
+	font-family: var(--wpmail-font);
 	font-size: 14px;
 	font-weight: 600;
 	line-height: 1.35;
 	padding: 8px 16px;
 	border: 1px solid transparent;
-	border-radius: 4px;
+	border-radius: var(--wpmail-input-radius);
 	cursor: pointer;
 	text-decoration: none;
 	text-align: center;
 	vertical-align: middle;
+	min-height: 38px;
+	box-shadow: none;
 }
 
-.wpio-btn-lg {
+.wpmail-admin .wpio-btn-lg {
 	font-size: 14px;
-	padding: 8px 16px;
+	padding: 8px 18px;
 }
 
-.wpio-btn-success {
-	background: #46b450;
-	border-color: #46b450;
+.wpmail-admin .wpio-btn .wpio-btn-icon {
+	width: 18px;
+	height: 18px;
+}
+
+.wpmail-admin .wpio-btn-primary,
+.wpmail-admin button.wpio-btn-primary,
+.wpmail-admin a.wpio-btn-primary {
+	background: var(--wpmail-primary);
+	border-color: var(--wpmail-primary);
 	color: #fff;
 }
 
-.wpio-btn-success:hover {
-	background: #3a9843;
+.wpmail-admin .wpio-btn-primary:hover,
+.wpmail-admin .wpio-btn-primary:focus,
+.wpmail-admin button.wpio-btn-primary:hover,
+.wpmail-admin a.wpio-btn-primary:hover {
+	background: var(--wpmail-primary-hover);
+	border-color: var(--wpmail-primary-hover);
 	color: #fff;
 }
 
-.wpio-btn-primary {
-	background: #2271b1;
-	border-color: #2271b1;
-	color: #fff;
-}
-
-.wpio-btn-primary:hover {
-	background: #135e96;
-	color: #fff;
-}
-
-.wpio-btn-secondary,
-button.wpio-btn-secondary {
+.wpmail-admin .wpio-btn-secondary,
+.wpmail-admin button.wpio-btn-secondary,
+.wpmail-admin a.wpio-btn-secondary {
 	background: #fff;
-	border: 1px solid #2271b1;
-	color: #2271b1;
+	border: 1px solid var(--wpmail-border);
+	color: var(--wpmail-text);
 }
 
-.wpio-btn-secondary:hover,
-button.wpio-btn-secondary:hover {
-	background: #f0f6fc;
-	border-color: #135e96;
-	color: #135e96;
+.wpmail-admin .wpio-btn-secondary:hover,
+.wpmail-admin .wpio-btn-secondary:focus,
+.wpmail-admin button.wpio-btn-secondary:hover,
+.wpmail-admin a.wpio-btn-secondary:hover {
+	background: #f8fafc;
+	border-color: #cbd5e1;
+	color: var(--wpmail-text);
 }
 
-a.wpio-btn.wpio-btn-back-icon {
+.wpmail-admin #deactivate_wpmailio_button.wpio-btn-secondary,
+.wpmail-admin #activate_wpmailio_button.wpio-btn-secondary {
+	border-color: var(--wpmail-border);
+	color: #334155;
+}
+
+.wpmail-admin .wpio-btn-success,
+.wpmail-admin button.wpio-btn-success {
+	background: var(--wpmail-success);
+	border-color: var(--wpmail-success);
+	color: #fff;
+}
+
+.wpmail-admin .wpio-btn-success:hover,
+.wpmail-admin .wpio-btn-success:focus {
+	background: #007017;
+	border-color: #007017;
+	color: #fff;
+}
+
+.wpmail-admin .wpio-btn-danger,
+.wpmail-admin button.wpio-btn-danger,
+.wpmail-admin a.wpio-btn-danger {
+	background: #fff;
+	border: 1px solid var(--wpmail-error);
+	color: var(--wpmail-error);
+}
+
+.wpmail-admin .wpio-btn-danger:hover,
+.wpmail-admin .wpio-btn-danger:focus {
+	background: var(--wpmail-error-bg);
+	border-color: #8a2424;
+	color: #8a2424;
+}
+
+.wpmail-admin a.wpio-btn.wpio-btn-back-icon {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
 	background: #f0f6fc;
-	border: 1px solid #135e96;
-	color: #135e96;
+	border: 1px solid var(--wpmail-primary-hover);
+	color: var(--wpmail-primary-hover);
 	min-width: 42px;
 	height: 36px;
 	padding: 0 12px;
-	box-sizing: border-box;
-	text-decoration: none;
 	font-size: 18px;
 	font-weight: 700;
 	line-height: 1;
 }
 
-a.wpio-btn.wpio-btn-back-icon:hover,
-a.wpio-btn.wpio-btn-back-icon:focus {
-	background: #2271b1;
-	border-color: #2271b1;
+.wpmail-admin a.wpio-btn.wpio-btn-back-icon:hover,
+.wpmail-admin a.wpio-btn.wpio-btn-back-icon:focus {
+	background: var(--wpmail-primary);
+	border-color: var(--wpmail-primary);
 	color: #fff;
 	box-shadow: none;
 }
 
-.wpio-btn-warning {
-	background: #dba617;
-	border-color: #dba617;
-	color: #1d2327;
-}
-
-.wpio-btn-warning:hover {
-	background: #c09200;
-	color: #1d2327;
-}
-
-.wpio-btn-primary:disabled,
-.wpio-btn-primary[disabled],
-.wpio-btn-success:disabled,
-.wpio-btn-success[disabled],
-.wpio-btn-danger:disabled,
-.wpio-btn-danger[disabled],
-.wpio-btn-secondary:disabled,
-.wpio-btn-secondary[disabled],
-.wpio-btn-warning:disabled,
-.wpio-btn-warning[disabled] {
+.wpmail-admin .wpio-btn:disabled,
+.wpmail-admin .wpio-btn[disabled],
+.wpmail-admin button.wpio-btn:disabled {
 	opacity: 0.6;
 	cursor: not-allowed;
 }
 
-.wpio-table td {
-	padding: 6px 8px;
-	vertical-align: top;
+.wpmail-admin .wpio-settings-actions .wpio-btn {
+	min-width: 140px;
 }
 
-.wpio-text-warning {
-	color: #dba617;
-	font-weight: 600;
-}
+/* ----- About panel ----- */
 
-.wpio-text-success {
-	color: #46b450;
-	font-weight: 600;
-}
-
-.wpio-text-danger {
-	color: #dc3232;
-	font-weight: 600;
-}
-
-.wpio-panel,
-.wpio-panel-body {
-	box-sizing: border-box;
-}
-
-.wpio-row * {
-	box-sizing: border-box;
-}
-
-.wpio-row {
-	min-width: 300px;
-	overflow: auto;
-}
-
-.wpio-row:before,
-.wpio-row:after {
-	content: "";
-	display: table;
-	clear: both;
-}
-
-[class*='wpio-col-'] {
-	float: left;
-	padding: 5px 8px;
-	min-height: 1px;
-}
-
-.wpio-col-1 { width: 10%; }
-.wpio-col-2 { width: 20%; }
-.wpio-col-3 { width: 30%; }
-.wpio-col-4 { width: 40%; }
-.wpio-col-5 { width: 50%; }
-.wpio-col-6 { width: 60%; }
-.wpio-col-7 { width: 70%; }
-.wpio-col-8 { width: 80%; }
-.wpio-col-9 { width: 90%; }
-.wpio-col-10 { width: 100%; }
-
-.wpio-recent-panel {
-	width: 100%;
-	float: none;
-	box-sizing: border-box;
-}
-
-.wpio-recent-table {
-	width: 100%;
-	border-collapse: collapse;
-}
-
-.wpio-recent-table th,
-.wpio-recent-table td {
-	text-align: left;
-	padding: 8px 10px;
-	border-bottom: 1px solid #e7e7e7;
-	vertical-align: top;
-}
-
-.wpio-recent-table th {
-	font-weight: bold;
-	border-bottom: 1px solid #807c7c;
-}
-
-.wpio-recent-empty {
-	color: #666;
-	font-style: italic;
-	padding: 16px 10px !important;
-}
-
-.wpio-gateway-hint {
-	font-size: 0.85em;
-	color: #666;
-	margin-top: 4px;
-}
-
-.wpio-about-panel {
-	width: 98%;
-	float: none;
-	box-sizing: border-box;
-}
-
-.wpio-about-body {
+.wpmail-admin .wpio-about-body {
 	font-size: 13px;
 	line-height: 1.55;
-	color: #2c3338;
+	color: var(--wpmail-text);
 }
 
-.wpio-about-lead {
-	margin: 0 0 14px;
-	font-size: 14px;
-	line-height: 1.6;
-	color: #1d2327;
+.wpmail-admin .wpio-about-lead {
+	margin: 0 0 12px;
+	font-size: 13px;
+	line-height: 1.55;
+	color: var(--wpmail-text);
 }
 
-.wpio-about-body code {
-	font-size: 12px;
-	background: #f0f0f1;
-	padding: 1px 5px;
-	border-radius: 3px;
-}
-
-.wpio-about-steps {
+.wpmail-admin .wpio-about-steps {
 	margin: 0 0 16px;
 	padding: 0 0 0 18px;
 }
 
-.wpio-about-steps li {
-	margin-bottom: 10px;
+.wpmail-admin .wpio-about-steps li {
+	margin-bottom: 8px;
+	font-size: 13px;
+	line-height: 1.5;
+	color: var(--wpmail-text);
 }
 
-.wpio-about-steps li:last-child {
+.wpmail-admin .wpio-about-steps li:last-child {
 	margin-bottom: 0;
 }
 
-.wpio-about-modes {
+.wpmail-admin .wpio-about-modes {
 	display: flex;
 	flex-direction: column;
 	gap: 8px;
 	margin: 0 0 16px;
 }
 
-.wpio-about-mode {
+.wpmail-admin .wpio-about-mode {
 	display: flex;
 	gap: 10px;
 	align-items: flex-start;
-	padding: 8px 10px;
+	padding: 8px 12px;
 	background: #f6f7f7;
-	border-left: 3px solid #2271b1;
+	border-left: 3px solid var(--wpmail-primary);
 	border-radius: 0 4px 4px 0;
 }
 
-.wpio-about-mode-label {
-	flex: 0 0 88px;
+.wpmail-admin .wpio-about-mode-label {
+	flex: 0 0 100px;
 	font-weight: 700;
 	font-size: 12px;
 	text-transform: uppercase;
-	letter-spacing: 0.03em;
-	color: #135e96;
+	letter-spacing: 0.04em;
+	color: var(--wpmail-primary);
 	padding-top: 1px;
 }
 
-.wpio-about-foot {
-	margin: 0;
-	padding-top: 12px;
-	border-top: 1px solid #e0e0e0;
-	color: #50575e;
-	font-size: 12.5px;
+.wpmail-admin .wpio-about-mode span:last-child {
+	font-size: 12px;
+	line-height: 1.45;
+	color: var(--wpmail-muted);
 }
 
-.wpio-actions-cell {
+.wpmail-admin .wpio-about-foot {
+	margin: 0;
+	padding-top: 12px;
+	border-top: 1px solid var(--wpmail-border);
+	color: var(--wpmail-muted);
+	font-size: 12px;
+	line-height: 1.5;
+}
+
+/* ----- Tables ----- */
+
+.wpmail-admin .wpio-recent-table,
+.wpmail-admin table.wpio-recent-table {
+	width: 100%;
+	border-collapse: collapse;
+	table-layout: fixed;
+}
+
+.wpmail-admin .wpio-recent-table th,
+.wpmail-admin .wpio-recent-table td {
+	text-align: left;
+	padding: 12px 14px;
+	border-bottom: 1px solid var(--wpmail-border);
+	vertical-align: middle;
+	font-size: 13px;
+	line-height: 1.4;
+	font-family: var(--wpmail-font);
+}
+
+.wpmail-admin .wpio-recent-table thead th {
+	font-weight: 600;
+	font-size: 12px;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: #fff;
+	border-bottom: none;
+	background: #475569;
+}
+
+.wpmail-admin .wpio-recent-table thead th:first-child {
+	border-radius: 6px 0 0 0;
+}
+
+.wpmail-admin .wpio-recent-table thead th:last-child {
+	border-radius: 0 6px 0 0;
+}
+
+.wpmail-admin .wpio-recent-table tbody tr:hover td {
+	background: #f6f7f7;
+}
+
+.wpmail-admin .wpio-recent-table .wpio-col-date {
+	width: 140px;
 	white-space: nowrap;
 }
 
-.wpio-queue-footer {
-	display: flex !important;
-	flex-wrap: nowrap !important;
+.wpmail-admin .wpio-recent-table .wpio-col-subject,
+.wpmail-admin .wpio-recent-table .wpio-col-recipient {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	max-width: 0;
+}
+
+.wpmail-admin .wpio-recent-table .wpio-col-status {
+	width: 90px;
+}
+
+.wpmail-admin .wpio-recent-table .wpio-col-gateway {
+	width: 160px;
+}
+
+.wpmail-admin .wpio-recent-table .wpio-col-actions {
+	width: 70px;
+	white-space: nowrap;
+}
+
+.wpmail-admin .wpio-recent-empty {
+	color: var(--wpmail-muted);
+	font-style: italic;
+	padding: 16px 12px !important;
+}
+
+.wpmail-admin .wpio-status-pill {
+	display: inline-block;
+	padding: 3px 10px;
+	border-radius: 999px;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 1.4;
+}
+
+.wpmail-admin .wpio-text-success,
+.wpmail-admin .wpio-status-pill.wpio-text-success {
+	color: #047857;
+	background: var(--wpmail-success-bg);
+}
+
+.wpmail-admin .wpio-text-warning,
+.wpmail-admin .wpio-status-pill.wpio-text-warning {
+	color: var(--wpmail-warning);
+	background: var(--wpmail-warning-bg);
+}
+
+.wpmail-admin .wpio-text-danger,
+.wpmail-admin .wpio-status-pill.wpio-text-danger {
+	color: var(--wpmail-error);
+	background: var(--wpmail-error-bg);
+}
+
+.wpmail-admin .wpio-actions-cell a {
+	color: var(--wpmail-primary);
+	font-weight: 600;
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+
+.wpmail-admin .wpio-actions-cell a:hover {
+	color: var(--wpmail-primary-hover);
+}
+
+.wpmail-admin .wpio-queue-notes {
+	margin-top: 3px;
+	font-size: 12px;
+	line-height: 1.35;
+	color: var(--wpmail-muted);
+	white-space: normal;
+}
+
+/* ----- Queue footer / pagination ----- */
+
+.wpmail-admin .wpio-queue-footer {
+	display: flex;
+	flex-wrap: wrap;
 	align-items: center;
 	justify-content: space-between;
 	gap: 12px;
 	margin-top: 16px;
 	padding-top: 12px;
-	border-top: 1px solid #e7e7e7;
+	border-top: 1px solid var(--wpmail-border);
 }
 
-.wpio-queue-footer > .wpio-btn {
+.wpmail-admin .wpio-queue-footer > .wpio-btn {
 	flex: 0 0 auto;
 }
 
-.wpio-queue-footer-actions {
-	display: flex !important;
-	flex-wrap: nowrap !important;
+.wpmail-admin .wpio-queue-footer-actions {
+	display: flex;
+	flex-wrap: wrap;
 	align-items: center;
 	justify-content: flex-end;
 	gap: 8px;
 	margin-left: auto;
-	white-space: nowrap;
 }
 
-.wpio-queue-action-form {
-	display: inline-flex !important;
-	margin: 0 !important;
-	float: none !important;
-	width: auto !important;
+.wpmail-admin .wpio-queue-action-form {
+	display: inline-flex;
+	margin: 0;
+	float: none;
+	width: auto;
 }
 
-.wpio-queue-footer-actions .wpio-btn,
-.wpio-queue-footer-actions button.wpio-btn {
-	background: #fff !important;
+.wpmail-admin .wpio-queue-footer-actions .wpio-btn {
 	font-size: 13px;
 	padding: 7px 12px;
 	white-space: nowrap;
+	background: #fff;
 }
 
-.wpio-queue-footer-actions .wpio-btn-secondary,
-.wpio-queue-footer-actions button.wpio-btn-secondary {
-	background: #fff !important;
-	border: 1px solid #2271b1 !important;
-	color: #2271b1 !important;
+.wpmail-admin .wpio-back-link {
+	margin: 8px 0 16px;
 }
 
-.wpio-queue-footer-actions .wpio-btn-secondary:hover,
-.wpio-queue-footer-actions button.wpio-btn-secondary:hover {
-	background: #f0f6fc !important;
-	border-color: #135e96 !important;
-	color: #135e96 !important;
-}
-
-.wpio-queue-footer-actions .wpio-btn-danger,
-.wpio-queue-footer-actions button.wpio-btn-danger,
-.wpio-btn-danger,
-button.wpio-btn-danger {
-	background: #fff !important;
-	border: 1px solid #b32d2e !important;
-	color: #b32d2e !important;
-}
-
-.wpio-queue-footer-actions .wpio-btn-danger:hover,
-.wpio-queue-footer-actions button.wpio-btn-danger:hover,
-.wpio-btn-danger:hover,
-button.wpio-btn-danger:hover {
-	background: #fcf0f1 !important;
-	border-color: #8a2424 !important;
-	color: #8a2424 !important;
-}
-
-.wpio-back-link {
-	margin: 12px 0 4px;
-}
-
-.wpio-back-link a {
+.wpmail-admin .wpio-back-link a {
 	display: inline-block;
 	box-sizing: border-box;
 	font-size: 13px;
 	font-weight: 600;
 	line-height: 1.35;
 	padding: 7px 16px;
-	border: 1px solid #2271b1;
-	border-radius: 4px;
+	border: 1px solid var(--wpmail-primary);
+	border-radius: var(--wpmail-input-radius);
 	background: #f0f6fc;
-	color: #135e96;
+	color: var(--wpmail-primary-hover);
 	text-decoration: none;
 	vertical-align: middle;
 }
 
-.wpio-back-link a:hover {
-	background: #2271b1;
+.wpmail-admin .wpio-back-link a:hover {
+	background: var(--wpmail-primary);
 	color: #fff;
 }
 
-.wpio-pagination {
+.wpmail-admin .wpio-pagination {
 	display: flex;
 	align-items: center;
 	gap: 12px;
-	margin-top: 18px;
-	padding-top: 14px;
-	border-top: 1px solid #e7e7e7;
+	margin-top: 0;
+	padding-top: 0;
+	border-top: none;
 	flex-wrap: wrap;
 }
 
-.wpio-queue-footer .wpio-pagination {
-	margin-top: 0 !important;
-	padding-top: 0 !important;
-	border-top: none !important;
-}
-
-.wpio-queue-footer-left {
+.wpmail-admin .wpio-queue-footer-left {
 	flex: 0 1 auto;
 	min-width: 0;
 }
 
-.wpio-page-link {
+.wpmail-admin .wpio-page-link {
 	display: inline-block;
 	box-sizing: border-box;
 	font-size: 13px;
 	font-weight: 600;
 	line-height: 1.35;
 	padding: 7px 16px;
-	border: 1px solid #2271b1;
-	border-radius: 4px;
+	border: 1px solid var(--wpmail-primary);
+	border-radius: var(--wpmail-input-radius);
 	background: #f0f6fc;
-	color: #135e96;
+	color: var(--wpmail-primary-hover);
 	text-decoration: none;
 	vertical-align: middle;
 }
 
-.wpio-page-link:hover {
-	background: #2271b1;
+.wpmail-admin .wpio-page-link:hover {
+	background: var(--wpmail-primary);
 	color: #fff;
 }
 
-.wpio-page-info {
+.wpmail-admin .wpio-page-info {
 	font-size: 13px;
 	font-weight: 600;
-	color: #444;
+	color: var(--wpmail-muted);
 }
 
-.wpio-email-detail .wpio-detail-grid {
+/* ----- Email detail ----- */
+
+.wpmail-admin .wpio-email-detail .wpio-detail-grid {
 	display: grid;
 	grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
 	gap: 14px 20px;
 	margin-bottom: 20px;
 }
 
-.wpio-detail-label {
-	font-weight: bold;
+.wpmail-admin .wpio-detail-label {
+	font-weight: 600;
+	font-size: 12px;
 	margin-bottom: 4px;
-	color: #444;
+	color: var(--wpmail-muted);
+	text-transform: uppercase;
+	letter-spacing: 0.02em;
 }
 
-.wpio-detail-section {
+.wpmail-admin .wpio-detail-section {
 	margin-top: 18px;
 }
 
-.wpio-email-pre {
+.wpmail-admin .wpio-email-pre {
 	white-space: pre-wrap;
 	word-break: break-word;
-	background: #f7f7f7;
-	border: 1px solid #e0e0e0;
+	background: #f6f7f7;
+	border: 1px solid var(--wpmail-border);
+	border-radius: var(--wpmail-input-radius);
 	padding: 12px;
 	margin: 0;
 	max-height: 480px;
@@ -623,37 +945,37 @@ button.wpio-btn-danger:hover {
 	line-height: 1.45;
 }
 
-.wpio-detail-actions {
+.wpmail-admin .wpio-detail-actions {
 	display: flex;
 	align-items: center;
-	flex-wrap: nowrap;
+	flex-wrap: wrap;
 	gap: 12px;
 	margin-top: 20px;
 	padding-top: 14px;
-	border-top: 1px solid #e7e7e7;
+	border-top: 1px solid var(--wpmail-border);
 }
 
-.wpio-detail-actions-notice {
+.wpmail-admin .wpio-detail-actions-notice {
 	margin: 0;
 	flex: 1 1 auto;
 }
 
-.wpio-detail-actions-sep {
+.wpmail-admin .wpio-detail-actions-sep {
 	display: inline-block;
 	width: 1px;
 	height: 28px;
 	margin: 0 4px;
-	background: #c3c4c7;
+	background: var(--wpmail-border);
 	flex: 0 0 auto;
 	align-self: center;
 }
 
-.wpio-detail-item-wide {
+.wpmail-admin .wpio-detail-item-wide {
 	grid-column: 1 / -1;
 }
 
-.wpio-detail-actions .wpio-resend-form,
-.wpio-detail-actions .wpio-forward-form {
+.wpmail-admin .wpio-detail-actions .wpio-resend-form,
+.wpmail-admin .wpio-detail-actions .wpio-forward-form {
 	display: inline-flex;
 	align-items: center;
 	flex-wrap: nowrap;
@@ -662,62 +984,84 @@ button.wpio-btn-danger:hover {
 	flex: 0 0 auto;
 }
 
-.wpio-detail-actions .wpio-forward-input {
+.wpmail-admin .wpio-detail-actions .wpio-forward-input {
 	width: 220px;
 	min-width: 180px;
 	max-width: 240px;
 	height: 36px;
 	margin: 0;
 	padding: 0 10px;
-	border: 1px solid #8c8f94;
-	border-radius: 4px;
-	font-size: 14px;
+	border: 1px solid var(--wpmail-border);
+	border-radius: var(--wpmail-input-radius);
+	font-size: 13px;
 	line-height: 1.35;
 	box-sizing: border-box;
 }
 
-.wpio-detail-actions .wpio-btn-lg {
+.wpmail-admin .wpio-detail-actions .wpio-btn-lg {
 	height: 36px;
 	padding-top: 0;
 	padding-bottom: 0;
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
 }
 
-.wpio-detail-actions .wpio-forward-form .wpio-btn {
-	margin-left: 4px;
-}
+/* ----- Notices ----- */
 
-.wpio-queue-notes {
-	margin-top: 3px;
-	font-size: 12px;
-	line-height: 1.35;
-	color: #646970;
-}
-
-.wpio-notice {
+.wpmail-admin .wpio-notice {
 	padding: 10px 14px;
 	margin: 0 0 16px;
-	border-left: 4px solid #ccc;
-	background: #f7f7f7;
+	border-left: 4px solid #c3c4c7;
+	background: #f6f7f7;
+	border-radius: 0 4px 4px 0;
+	font-size: 13px;
 }
 
-.wpio-notice-success {
-	border-left-color: #46b450;
-	background: #ecf7ed;
+.wpmail-admin .wpio-notice-success {
+	border-left-color: var(--wpmail-success);
+	background: var(--wpmail-success-bg);
 	color: #1e4620;
 }
 
-.wpio-notice-error {
-	border-left-color: #dc3232;
-	background: #fbeaea;
+.wpmail-admin .wpio-notice-error {
+	border-left-color: var(--wpmail-error);
+	background: var(--wpmail-error-bg);
 	color: #6b1c1c;
 }
 
-.wpio-notice-warning {
-	border-left-color: #dba617;
-	background: #fcf9e8;
+.wpmail-admin .wpio-notice-warning {
+	border-left-color: var(--wpmail-warning);
+	background: var(--wpmail-warning-bg);
 	color: #6b5300;
 	font-weight: 600;
+}
+
+/* Wide tables: allow horizontal scroll without breaking WP layout */
+.wpmail-admin .wpio-table-scroll {
+	width: 100%;
+	overflow-x: auto;
+	-webkit-overflow-scrolling: touch;
+}
+
+@media screen and (max-width: 782px) {
+	.wpmail-admin .wpio-recent-table {
+		table-layout: auto;
+		min-width: 720px;
+	}
+
+	.wpmail-admin .wpio-recent-table .wpio-col-subject,
+	.wpmail-admin .wpio-recent-table .wpio-col-recipient {
+		max-width: none;
+		white-space: normal;
+		overflow: visible;
+		text-overflow: clip;
+	}
+
+	.wpmail-admin .wpio-queue-footer {
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	.wpmail-admin .wpio-queue-footer-actions {
+		margin-left: 0;
+		justify-content: flex-start;
+	}
 }

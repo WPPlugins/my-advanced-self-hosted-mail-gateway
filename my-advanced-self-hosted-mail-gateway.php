@@ -3,7 +3,7 @@
  * Plugin Name: My advanced self hosted mail gateway
  * Description: Send emails from WordPress through an HTTPS API email gateway, with a durable local queue and delivery history.
  * Text Domain: my-advanced-self-hosted-mail-gateway
- * Version: 0.1.8
+ * Version: 0.1.9
  * Requires at least: 6.2
  * Requires PHP: 8.0
  * Network: true
@@ -17,7 +17,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'WPMAIL_IO_CLIENT_VERSION', '0.1.8' );
+define( 'WPMAIL_IO_CLIENT_VERSION', '0.1.11' );
 define( 'WPMAIL_IO_CLIENT_FILE', __FILE__ );
 define( 'WPMAIL_IO_CLIENT_DIR', plugin_dir_path( __FILE__ ) );
 define( 'WPMAIL_IO_CLIENT_URL', plugin_dir_url( __FILE__ ) );

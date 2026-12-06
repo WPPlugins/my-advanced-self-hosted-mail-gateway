@@ -373,39 +373,163 @@ class wpmail_io_wpadmin {
 		$from = ( $from === 'queue' ) ? 'queue' : '';
 		ob_start();
 		?>
-		<div class="wpio-queue-footer-actions" style="display:flex;flex-wrap:nowrap;align-items:center;justify-content:flex-end;gap:8px;margin-left:auto;">
-			<form method="post" action="" class="wpio-queue-action-form" style="display:inline-flex;margin:0;" data-confirm="<?php echo esc_attr( __( 'Delete all sent emails from this site\'s queue? Unsent and error emails will remain.', 'my-advanced-self-hosted-mail-gateway' ) ); ?>">
+		<div class="wpio-queue-footer-actions">
+			<form method="post" action="" class="wpio-queue-action-form" data-confirm="<?php echo esc_attr( __( 'Delete all sent emails from this site\'s queue? Unsent and error emails will remain.', 'my-advanced-self-hosted-mail-gateway' ) ); ?>">
 				<input type="hidden" name="wpmail_io_action" value="delete_sent">
 				<?php if ( $from !== '' ) : ?>
 					<input type="hidden" name="from" value="<?php echo esc_attr( $from ); ?>">
 				<?php endif; ?>
 				<?php wp_nonce_field( 'wp-mail-io-delete-sent' ); ?>
-				<button type="submit" class="wpio-btn wpio-btn-secondary" style="background:#fff;border:1px solid #2271b1;color:#2271b1;"><?php esc_html_e( 'Delete all sent emails', 'my-advanced-self-hosted-mail-gateway' ); ?></button>
+				<button type="submit" class="wpio-btn wpio-btn-secondary"><?php esc_html_e( 'Delete all sent emails', 'my-advanced-self-hosted-mail-gateway' ); ?></button>
 			</form>
-			<form method="post" action="" class="wpio-queue-action-form" style="display:inline-flex;margin:0;" data-confirm="<?php echo esc_attr( __( 'Delete all unsent emails from this site\'s queue? Sent and error emails will remain.', 'my-advanced-self-hosted-mail-gateway' ) ); ?>">
+			<form method="post" action="" class="wpio-queue-action-form" data-confirm="<?php echo esc_attr( __( 'Delete all unsent emails from this site\'s queue? Sent and error emails will remain.', 'my-advanced-self-hosted-mail-gateway' ) ); ?>">
 				<input type="hidden" name="wpmail_io_action" value="delete_unsent">
 				<?php if ( $from !== '' ) : ?>
 					<input type="hidden" name="from" value="<?php echo esc_attr( $from ); ?>">
 				<?php endif; ?>
 				<?php wp_nonce_field( 'wp-mail-io-delete-unsent' ); ?>
-				<button type="submit" class="wpio-btn wpio-btn-secondary" style="background:#fff;border:1px solid #2271b1;color:#2271b1;"><?php esc_html_e( 'Delete unsent emails', 'my-advanced-self-hosted-mail-gateway' ); ?></button>
+				<button type="submit" class="wpio-btn wpio-btn-secondary"><?php esc_html_e( 'Delete unsent emails', 'my-advanced-self-hosted-mail-gateway' ); ?></button>
 			</form>
-			<form method="post" action="" class="wpio-queue-action-form" style="display:inline-flex;margin:0;" data-confirm="<?php echo esc_attr( __( 'Delete all emails with errors from this site\'s queue?', 'my-advanced-self-hosted-mail-gateway' ) ); ?>">
+			<form method="post" action="" class="wpio-queue-action-form" data-confirm="<?php echo esc_attr( __( 'Delete all emails with errors from this site\'s queue?', 'my-advanced-self-hosted-mail-gateway' ) ); ?>">
 				<input type="hidden" name="wpmail_io_action" value="delete_errors">
 				<?php if ( $from !== '' ) : ?>
 					<input type="hidden" name="from" value="<?php echo esc_attr( $from ); ?>">
 				<?php endif; ?>
 				<?php wp_nonce_field( 'wp-mail-io-delete-errors' ); ?>
-				<button type="submit" class="wpio-btn wpio-btn-secondary" style="background:#fff;border:1px solid #2271b1;color:#2271b1;"><?php esc_html_e( 'Delete emails with errors', 'my-advanced-self-hosted-mail-gateway' ); ?></button>
+				<button type="submit" class="wpio-btn wpio-btn-secondary"><?php esc_html_e( 'Delete emails with errors', 'my-advanced-self-hosted-mail-gateway' ); ?></button>
 			</form>
-			<form method="post" action="" class="wpio-queue-action-form" style="display:inline-flex;margin:0;" data-confirm="<?php echo esc_attr( __( 'Are you sure you want to completely wipe the mail queue for this site? This cannot be undone.', 'my-advanced-self-hosted-mail-gateway' ) ); ?>">
+			<form method="post" action="" class="wpio-queue-action-form" data-confirm="<?php echo esc_attr( __( 'Are you sure you want to completely wipe the mail queue for this site? This cannot be undone.', 'my-advanced-self-hosted-mail-gateway' ) ); ?>">
 				<input type="hidden" name="wpmail_io_action" value="wipe_queue">
 				<?php if ( $from !== '' ) : ?>
 					<input type="hidden" name="from" value="<?php echo esc_attr( $from ); ?>">
 				<?php endif; ?>
 				<?php wp_nonce_field( 'wp-mail-io-wipe-queue' ); ?>
-				<button type="submit" class="wpio-btn wpio-btn-danger" style="background:#fff;border:1px solid #b32d2e;color:#b32d2e;"><?php esc_html_e( 'Completely wipe the queue', 'my-advanced-self-hosted-mail-gateway' ); ?></button>
+				<button type="submit" class="wpio-btn wpio-btn-danger"><?php esc_html_e( 'Completely wipe the queue', 'my-advanced-self-hosted-mail-gateway' ); ?></button>
 			</form>
+		</div>
+		<?php
+		return ob_get_clean();
+	}
+
+	/**
+	 * Inline outline icon (Lucide-style) for admin UI.
+	 *
+	 * @param string $name  Icon name.
+	 * @param string $class Extra CSS classes.
+	 * @return string
+	 */
+	private static function render_icon( $name, $class = '' ) {
+		$name  = sanitize_key( $name );
+		$class = trim( 'wpmail-icon ' . $class );
+		$svgs  = array(
+			'layers'       => '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>',
+			'check-circle' => '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>',
+			'link'         => '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>',
+			'key'          => '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>',
+			'database'     => '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>',
+			'ban'          => '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>',
+			'check'        => '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>',
+			'eye'          => '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>',
+			'eye-off'      => '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>',
+		);
+
+		if ( ! isset( $svgs[ $name ] ) ) {
+			return '';
+		}
+
+		return '<span class="' . esc_attr( $class ) . '">' . $svgs[ $name ] . '</span>';
+	}
+
+	/**
+	 * Horizontal connection status strip (stored options + local queue count only).
+	 *
+	 * @return string
+	 */
+	private static function render_status_bar() {
+		$current_gateway = wpmail_io_client::get_option( 'gateway_server' );
+		if ( $current_gateway === false || $current_gateway === '' ) {
+			$current_gateway = 'api.wpmail.io';
+		}
+
+		if ( $current_gateway === 'offline' ) {
+			$mode_label = __( 'Offline', 'my-advanced-self-hosted-mail-gateway' );
+		} elseif ( $current_gateway === 'self-hosted' ) {
+			$mode_label = __( 'Self-Hosted', 'my-advanced-self-hosted-mail-gateway' );
+		} else {
+			$mode_label = __( 'Hosted', 'my-advanced-self-hosted-mail-gateway' );
+		}
+
+		$is_active = ( (int) wpmail_io_client::get_option( 'is_active' ) === 1 );
+		$active_label = $is_active
+			? __( 'Active', 'my-advanced-self-hosted-mail-gateway' )
+			: __( 'Inactive', 'my-advanced-self-hosted-mail-gateway' );
+		$active_class = $is_active ? 'is-success' : 'is-warning';
+		$status_icon_class = $is_active ? 'wpmail-status-icon is-success' : 'wpmail-status-icon is-muted';
+
+		if ( $current_gateway === 'offline' ) {
+			$gateway_display = __( 'Local queue', 'my-advanced-self-hosted-mail-gateway' );
+		} else {
+			$host = wpmail_io_client::resolve_api_host();
+			$gateway_display = ( $host !== '' ) ? $host : '—';
+		}
+
+		$keys_valid = ( (int) wpmail_io_client::get_option( 'keys_valid' ) === 1 );
+		if ( $current_gateway === 'offline' ) {
+			$keys_label = __( 'N/A', 'my-advanced-self-hosted-mail-gateway' );
+			$keys_class = '';
+			$keys_icon_class = 'wpmail-status-icon is-muted';
+		} elseif ( $keys_valid ) {
+			$keys_label = __( 'Valid', 'my-advanced-self-hosted-mail-gateway' );
+			$keys_class = 'is-success';
+			$keys_icon_class = 'wpmail-status-icon is-accent';
+		} else {
+			$keys_label = __( 'Not validated', 'my-advanced-self-hosted-mail-gateway' );
+			$keys_class = 'is-warning';
+			$keys_icon_class = 'wpmail-status-icon is-muted';
+		}
+
+		$pending = wpmail_io_client::get_pending_queue_count();
+		/* translators: %d: number of pending emails */
+		$queue_label = sprintf( _n( '%d pending', '%d pending', $pending, 'my-advanced-self-hosted-mail-gateway' ), $pending );
+
+		ob_start();
+		?>
+		<div class="wpmail-status-bar" role="status" aria-label="<?php esc_attr_e( 'Connection status', 'my-advanced-self-hosted-mail-gateway' ); ?>">
+			<div class="wpmail-status-item">
+				<?php echo self::render_icon( 'layers', 'wpmail-status-icon is-accent' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG. ?>
+				<div class="wpmail-status-copy">
+					<span class="wpmail-status-label"><?php esc_html_e( 'Mode', 'my-advanced-self-hosted-mail-gateway' ); ?></span>
+					<span class="wpmail-status-value"><?php echo esc_html( $mode_label ); ?></span>
+				</div>
+			</div>
+			<div class="wpmail-status-item">
+				<?php echo self::render_icon( 'check-circle', $status_icon_class ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG. ?>
+				<div class="wpmail-status-copy">
+					<span class="wpmail-status-label"><?php esc_html_e( 'Plugin Status', 'my-advanced-self-hosted-mail-gateway' ); ?></span>
+					<span class="wpmail-status-value <?php echo esc_attr( $active_class ); ?>"><?php echo esc_html( $active_label ); ?></span>
+				</div>
+			</div>
+			<div class="wpmail-status-item">
+				<?php echo self::render_icon( 'link', 'wpmail-status-icon is-accent' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG. ?>
+				<div class="wpmail-status-copy">
+					<span class="wpmail-status-label"><?php esc_html_e( 'Gateway Server', 'my-advanced-self-hosted-mail-gateway' ); ?></span>
+					<span class="wpmail-status-value"><?php echo esc_html( $gateway_display ); ?></span>
+				</div>
+			</div>
+			<div class="wpmail-status-item">
+				<?php echo self::render_icon( 'key', $keys_icon_class ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG. ?>
+				<div class="wpmail-status-copy">
+					<span class="wpmail-status-label"><?php esc_html_e( 'API Keys', 'my-advanced-self-hosted-mail-gateway' ); ?></span>
+					<span class="wpmail-status-value <?php echo esc_attr( $keys_class ); ?>"><?php echo esc_html( $keys_label ); ?></span>
+				</div>
+			</div>
+			<div class="wpmail-status-item">
+				<?php echo self::render_icon( 'database', 'wpmail-status-icon is-accent' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG. ?>
+				<div class="wpmail-status-copy">
+					<span class="wpmail-status-label"><?php esc_html_e( 'Queue', 'my-advanced-self-hosted-mail-gateway' ); ?></span>
+					<span class="wpmail-status-value"><?php echo esc_html( $queue_label ); ?></span>
+				</div>
+			</div>
 		</div>
 		<?php
 		return ob_get_clean();
@@ -652,40 +776,43 @@ class wpmail_io_wpadmin {
 		if ( $gateway_url === false ) {
 			$gateway_url = '';
 		}
-		$is_offline  = ( $current_gateway === 'offline' );
-		$keys_valid  = ( (int) wpmail_io_client::get_option( 'keys_valid' ) === 1 );
+		$is_offline = ( $current_gateway === 'offline' );
+		$keys_valid = ( (int) wpmail_io_client::get_option( 'keys_valid' ) === 1 );
+
+		$is_active = ( (int) wpmail_io_client::get_option( 'is_active' ) === 1 );
+
+		$ok_icon = self::render_icon( 'check-circle', 'wpio-inline-icon is-success' );
 
 		$api_key_validation_html = '';
 		if ( $is_offline ) {
 			$api_key_validation_html = '';
+		} elseif ( $keys_valid && $is_active ) {
+			$api_key_validation_html = '<div class="wpio-settings-status-row"><div class="wpio-settings-status-spacer" aria-hidden="true"></div><div class="wpio-settings-status wpio-settings-status-ok">' . $ok_icon . '<span>' . esc_html__( 'Your API keys were valid on last Save / Activate. Plugin is ACTIVE.', 'my-advanced-self-hosted-mail-gateway' ) . '</span></div></div>';
 		} elseif ( $keys_valid ) {
-			$api_key_validation_html = '<div class="wpio-row wpio-settings-status-row"><div class="wpio-col-3">&nbsp;</div><div class="wpio-col-7 wpio-settings-status wpio-settings-status-ok">' . esc_html__( 'Your API keys were valid on last Save / Activate.', 'my-advanced-self-hosted-mail-gateway' ) . '</div></div>';
+			$api_key_validation_html = '<div class="wpio-settings-status-row"><div class="wpio-settings-status-spacer" aria-hidden="true"></div><div class="wpio-settings-status wpio-settings-status-ok">' . $ok_icon . '<span>' . esc_html__( 'Your API keys were valid on last Save / Activate.', 'my-advanced-self-hosted-mail-gateway' ) . '</span></div></div>';
 		} else {
-			$api_key_validation_html = '<div class="wpio-row wpio-settings-status-row"><div class="wpio-col-3">&nbsp;</div><div class="wpio-col-7 wpio-settings-status wpio-settings-status-warn">' . esc_html__( 'Save settings to validate API keys with the gateway (no remote call until then).', 'my-advanced-self-hosted-mail-gateway' ) . '</div></div>';
+			$api_key_validation_html = '<div class="wpio-settings-status-row"><div class="wpio-settings-status-spacer" aria-hidden="true"></div><div class="wpio-settings-status wpio-settings-status-warn"><span>' . esc_html__( 'Save settings to validate API keys with the gateway (no remote call until then).', 'my-advanced-self-hosted-mail-gateway' ) . '</span></div></div>';
 		}
 
-		$plugin_extra_forms   = '';
-		$plugin_status_html   = '';
-		$plugin_activate_btn  = '';
+		$plugin_extra_forms  = '';
+		$plugin_status_html  = '';
+		$plugin_activate_btn = '';
 
 		$show_activate_ui = $is_offline || $keys_valid;
 
 		if ( $show_activate_ui ) {
-			if ( (int) wpmail_io_client::get_option( 'is_active' ) === 1 ) {
+			if ( $is_active ) {
 				if ( $is_offline ) {
-					$status_text = __( 'Plugin is ACTIVE — queuing locally (not sending to any gateway).', 'my-advanced-self-hosted-mail-gateway' );
-				} else {
-					$status_text = __( 'Plugin is ACTIVE', 'my-advanced-self-hosted-mail-gateway' );
+					$plugin_status_html = '<div class="wpio-settings-status-row"><div class="wpio-settings-status-spacer" aria-hidden="true"></div><div class="wpio-settings-status wpio-settings-status-ok">' . $ok_icon . '<span>' . esc_html__( 'Plugin is ACTIVE — queuing locally (not sending to any gateway).', 'my-advanced-self-hosted-mail-gateway' ) . '</span></div></div>';
 				}
-				$plugin_status_html = '<div class="wpio-row wpio-settings-status-row"><div class="wpio-col-3">&nbsp;</div><div class="wpio-col-7 wpio-settings-status wpio-settings-status-ok">' . esc_html( $status_text ) . '</div></div>';
 
-				$plugin_activate_btn = '<button type="button" class="wpio-btn wpio-btn-lg wpio-btn-warning" id="deactivate_wpmailio_button" onClick="submit_deactivate_wpmailio_form();"><span class="dashicons dashicons-dismiss" aria-hidden="true"></span> ' . esc_html__( 'Deactivate', 'my-advanced-self-hosted-mail-gateway' ) . '</button>';
+				$plugin_activate_btn = '<button type="button" class="wpio-btn wpio-btn-lg wpio-btn-secondary" id="deactivate_wpmailio_button" onClick="submit_deactivate_wpmailio_form();">' . self::render_icon( 'ban', 'wpio-btn-icon' ) . ' ' . esc_html__( 'Deactivate', 'my-advanced-self-hosted-mail-gateway' ) . '</button>';
 
 				$plugin_extra_forms .= '<form action="" method="post" id="wpio_deactivate_wpmail_form" onSubmit="deactivate_wpmailio_form();"><input type="hidden" name="wpmail_io_action" value="deactivate_wpmailio"><input type="hidden" name="_wpnonce" value="' . esc_attr( wp_create_nonce( 'wp-mail-io-deactivate' ) ) . '"></form>';
 			} else {
-				$plugin_status_html = '<div class="wpio-row wpio-settings-status-row"><div class="wpio-col-3">&nbsp;</div><div class="wpio-col-7 wpio-settings-status wpio-settings-status-warn">' . esc_html__( 'You should activate the plugin now.', 'my-advanced-self-hosted-mail-gateway' ) . '</div></div>';
+				$plugin_status_html = '<div class="wpio-settings-status-row"><div class="wpio-settings-status-spacer" aria-hidden="true"></div><div class="wpio-settings-status wpio-settings-status-warn"><span>' . esc_html__( 'You should activate the plugin now.', 'my-advanced-self-hosted-mail-gateway' ) . '</span></div></div>';
 
-				$plugin_activate_btn = '<button type="button" class="wpio-btn wpio-btn-lg wpio-btn-success" id="activate_wpmailio_button" onClick="submit_activate_wpmailio_form();"><span class="dashicons dashicons-yes-alt" aria-hidden="true"></span> ' . esc_html__( 'Activate', 'my-advanced-self-hosted-mail-gateway' ) . '</button>';
+				$plugin_activate_btn = '<button type="button" class="wpio-btn wpio-btn-lg wpio-btn-secondary" id="activate_wpmailio_button" onClick="submit_activate_wpmailio_form();">' . self::render_icon( 'check-circle', 'wpio-btn-icon' ) . ' ' . esc_html__( 'Activate', 'my-advanced-self-hosted-mail-gateway' ) . '</button>';
 
 				$plugin_extra_forms .= '<form action="" method="post" id="wpio_activate_wpmail_form" onSubmit="activate_wpmailio_form();"><input type="hidden" name="wpmail_io_action" value="activate_wpmailio"><input type="hidden" name="_wpnonce" value="' . esc_attr( wp_create_nonce( 'wp-mail-io-activate' ) ) . '"></form>';
 			}
@@ -695,22 +822,27 @@ class wpmail_io_wpadmin {
 		$api_keys_row_style    = ( $current_gateway === 'offline' ) ? 'display:none;' : '';
 
 		?>
-		<h1><?php esc_html_e( 'My advanced self hosted mail gateway', 'my-advanced-self-hosted-mail-gateway' ); ?></h1>
-		<?php echo self::get_queue_cleared_notice_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in helper. ?>
-		<p class="wpio-disclosure"><?php esc_html_e( 'When a live gateway is selected and the plugin is active, email content leaves this site over HTTPS to that gateway. Offline mode keeps mail only in this site\'s database. API keys are checked with the gateway when you Save or Activate — not on every page view.', 'my-advanced-self-hosted-mail-gateway' ); ?>
-			<a href="<?php echo esc_url( 'https://wpmail.io/privacy.html' ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Privacy', 'my-advanced-self-hosted-mail-gateway' ); ?></a>
-			·
-			<a href="<?php echo esc_url( 'https://wpmail.io/terms.html' ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Terms', 'my-advanced-self-hosted-mail-gateway' ); ?></a>
-		</p>
-		<hr>
-		<?php if ( is_multisite() ) : ?>
-			<p class="wpio-network-note"><?php esc_html_e( 'This plugin is network-activated. API keys, queue, and settings on this screen apply only to this site.', 'my-advanced-self-hosted-mail-gateway' ); ?></p>
-		<?php endif; ?>
+		<div class="wrap wpmail-admin">
+			<div class="wpmail-page-header">
+				<h1 class="wpmail-page-title">WPMail.io</h1>
+				<p class="wpmail-page-subtitle">
+					<?php esc_html_e( 'My advanced self hosted mail gateway.', 'my-advanced-self-hosted-mail-gateway' ); ?>
+					<a href="<?php echo esc_url( 'https://wpmail.io/privacy.html' ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Privacy', 'my-advanced-self-hosted-mail-gateway' ); ?></a>
+					·
+					<a href="<?php echo esc_url( 'https://wpmail.io/terms.html' ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Terms', 'my-advanced-self-hosted-mail-gateway' ); ?></a>
+				</p>
+			</div>
 
-		<div class="wpio-row">
-			<div class="wpio-col-5">
-				<div class="wpio-panel" style="width:98%;">
-					<div class="wpio-panel-title"><?php esc_html_e( 'Plugin settings', 'my-advanced-self-hosted-mail-gateway' ); ?></div>
+			<?php echo self::get_queue_cleared_notice_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in helper. ?>
+			<?php echo self::render_status_bar(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in helper. ?>
+
+			<?php if ( is_multisite() ) : ?>
+				<p class="wpio-network-note"><?php esc_html_e( 'This plugin is network-activated. API keys, queue, and settings on this screen apply only to this site.', 'my-advanced-self-hosted-mail-gateway' ); ?></p>
+			<?php endif; ?>
+
+			<div class="wpmail-main-grid">
+				<div class="wpio-panel">
+					<div class="wpio-panel-title"><?php esc_html_e( 'Plugin Settings', 'my-advanced-self-hosted-mail-gateway' ); ?></div>
 					<div class="wpio-panel-body">
 						<?php echo $plugin_extra_forms; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built with esc_attr/esc_html. ?>
 
@@ -718,11 +850,11 @@ class wpmail_io_wpadmin {
 							<input type="hidden" name="wpmail_io_action" value="save_settings">
 							<input type="hidden" name="_wpnonce" value="<?php echo esc_attr( wp_create_nonce( 'wp-mail-io-save-settings' ) ); ?>">
 
-							<div class="wpio-row wpio-settings-field-row">
-								<div class="wpio-col-3 wpio-settings-label">
-									<strong><?php esc_html_e( 'Email Gateway server', 'my-advanced-self-hosted-mail-gateway' ); ?></strong>
+							<div class="wpio-settings-field-row">
+								<div class="wpio-settings-label">
+									<label for="email_gateway_server"><?php esc_html_e( 'Email Gateway server', 'my-advanced-self-hosted-mail-gateway' ); ?></label>
 								</div>
-								<div class="wpio-col-7">
+								<div class="wpio-settings-field">
 									<select name="email_gateway_server" id="email_gateway_server" class="wpio-input">
 										<option value="api.wpmail.io" <?php selected( $current_gateway, 'api.wpmail.io' ); ?>><?php esc_html_e( 'api.wpmail.io', 'my-advanced-self-hosted-mail-gateway' ); ?></option>
 										<option value="offline" <?php selected( $current_gateway, 'offline' ); ?>><?php esc_html_e( 'Offline Mode / Local Queue', 'my-advanced-self-hosted-mail-gateway' ); ?></option>
@@ -731,44 +863,64 @@ class wpmail_io_wpadmin {
 								</div>
 							</div>
 
-							<div class="wpio-row wpio-settings-field-row" id="wpio_gateway_url_row" style="<?php echo esc_attr( $self_hosted_row_style ); ?>">
-								<div class="wpio-col-3 wpio-settings-label"><strong><?php esc_html_e( 'API host', 'my-advanced-self-hosted-mail-gateway' ); ?></strong></div>
-								<div class="wpio-col-7">
+							<div class="wpio-settings-field-row" id="wpio_gateway_url_row" style="<?php echo esc_attr( $self_hosted_row_style ); ?>">
+								<div class="wpio-settings-label">
+									<label for="gateway_url"><?php esc_html_e( 'API host', 'my-advanced-self-hosted-mail-gateway' ); ?></label>
+								</div>
+								<div class="wpio-settings-field">
 									<input type="text" class="wpio-input" name="gateway_url" id="gateway_url" value="<?php echo esc_attr( $gateway_url ); ?>" placeholder="api.wpmail.io" autocomplete="off">
 									<div class="wpio-gateway-hint"><?php esc_html_e( 'Hostname only, same format as api.wpmail.io (no https://).', 'my-advanced-self-hosted-mail-gateway' ); ?></div>
 								</div>
 							</div>
 
-							<div class="wpio-row wpio-settings-field-row wpio-api-keys-row" style="<?php echo esc_attr( $api_keys_row_style ); ?>">
-								<div class="wpio-col-3 wpio-settings-label"><strong><?php esc_html_e( 'API key 1', 'my-advanced-self-hosted-mail-gateway' ); ?></strong></div>
-								<div class="wpio-col-7"><input type="password" class="wpio-input" name="api_key_1" value="<?php echo esc_attr( (string) wpmail_io_client::get_option( 'key1' ) ); ?>" autocomplete="off"></div>
+							<div class="wpio-settings-field-row wpio-api-keys-row" style="<?php echo esc_attr( $api_keys_row_style ); ?>">
+								<div class="wpio-settings-label">
+									<label for="api_key_1"><?php esc_html_e( 'API key 1', 'my-advanced-self-hosted-mail-gateway' ); ?></label>
+								</div>
+								<div class="wpio-settings-field">
+									<div class="wpio-input-with-toggle">
+										<input type="password" class="wpio-input" name="api_key_1" id="api_key_1" value="<?php echo esc_attr( (string) wpmail_io_client::get_option( 'key1' ) ); ?>" autocomplete="off">
+										<button type="button" class="wpio-reveal-toggle" data-target="api_key_1" data-label-show="<?php esc_attr_e( 'Show API key 1', 'my-advanced-self-hosted-mail-gateway' ); ?>" data-label-hide="<?php esc_attr_e( 'Hide API key 1', 'my-advanced-self-hosted-mail-gateway' ); ?>" aria-label="<?php esc_attr_e( 'Show API key 1', 'my-advanced-self-hosted-mail-gateway' ); ?>" title="<?php esc_attr_e( 'Show / hide', 'my-advanced-self-hosted-mail-gateway' ); ?>">
+											<span class="wpio-reveal-icon wpio-reveal-icon-show" aria-hidden="true"><?php echo self::render_icon( 'eye' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG. ?></span>
+											<span class="wpio-reveal-icon wpio-reveal-icon-hide" aria-hidden="true"><?php echo self::render_icon( 'eye-off' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG. ?></span>
+										</button>
+									</div>
+								</div>
 							</div>
 
-							<div class="wpio-row wpio-settings-field-row wpio-api-keys-row" style="<?php echo esc_attr( $api_keys_row_style ); ?>">
-								<div class="wpio-col-3 wpio-settings-label"><strong><?php esc_html_e( 'API key 2', 'my-advanced-self-hosted-mail-gateway' ); ?></strong></div>
-								<div class="wpio-col-7"><input type="password" class="wpio-input" name="api_key_2" value="<?php echo esc_attr( (string) wpmail_io_client::get_option( 'key2' ) ); ?>" autocomplete="off"></div>
+							<div class="wpio-settings-field-row wpio-api-keys-row" style="<?php echo esc_attr( $api_keys_row_style ); ?>">
+								<div class="wpio-settings-label">
+									<label for="api_key_2"><?php esc_html_e( 'API key 2', 'my-advanced-self-hosted-mail-gateway' ); ?></label>
+								</div>
+								<div class="wpio-settings-field">
+									<div class="wpio-input-with-toggle">
+										<input type="password" class="wpio-input" name="api_key_2" id="api_key_2" value="<?php echo esc_attr( (string) wpmail_io_client::get_option( 'key2' ) ); ?>" autocomplete="off">
+										<button type="button" class="wpio-reveal-toggle" data-target="api_key_2" data-label-show="<?php esc_attr_e( 'Show API key 2', 'my-advanced-self-hosted-mail-gateway' ); ?>" data-label-hide="<?php esc_attr_e( 'Hide API key 2', 'my-advanced-self-hosted-mail-gateway' ); ?>" aria-label="<?php esc_attr_e( 'Show API key 2', 'my-advanced-self-hosted-mail-gateway' ); ?>" title="<?php esc_attr_e( 'Show / hide', 'my-advanced-self-hosted-mail-gateway' ); ?>">
+											<span class="wpio-reveal-icon wpio-reveal-icon-show" aria-hidden="true"><?php echo self::render_icon( 'eye' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG. ?></span>
+											<span class="wpio-reveal-icon wpio-reveal-icon-hide" aria-hidden="true"><?php echo self::render_icon( 'eye-off' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG. ?></span>
+										</button>
+									</div>
+								</div>
 							</div>
 
 							<?php echo $api_key_validation_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 							<?php echo $plugin_status_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 
-							<div class="wpio-row wpio-settings-actions-row">
-								<div class="wpio-col-3">&nbsp;</div>
-								<div class="wpio-col-7 wpio-settings-actions">
+							<div class="wpio-settings-actions-row">
+								<div class="wpio-settings-actions">
 									<?php echo $plugin_activate_btn; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-									<button id="save_settings_button" class="wpio-btn wpio-btn-lg wpio-btn-primary" type="submit"><span class="dashicons dashicons-saved" aria-hidden="true"></span> <?php esc_html_e( 'Save settings', 'my-advanced-self-hosted-mail-gateway' ); ?></button>
+									<button id="save_settings_button" class="wpio-btn wpio-btn-lg wpio-btn-primary" type="submit"><?php echo self::render_icon( 'check', 'wpio-btn-icon' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG. ?> <?php esc_html_e( 'Save Settings', 'my-advanced-self-hosted-mail-gateway' ); ?></button>
 								</div>
 							</div>
 						</form>
 					</div>
 				</div>
-			</div>
-			<div class="wpio-col-4">
+
 				<?php echo self::render_plugin_description(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 			</div>
-		</div>
 
-		<?php echo self::render_recent_emails_panel(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+			<?php echo self::render_recent_emails_panel(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+		</div>
 		<?php
 	}
 
@@ -781,44 +933,32 @@ class wpmail_io_wpadmin {
 		ob_start();
 		?>
 		<div class="wpio-panel wpio-about-panel">
-			<div class="wpio-panel-title"><?php esc_html_e( 'What this client does', 'my-advanced-self-hosted-mail-gateway' ); ?></div>
+			<div class="wpio-panel-title"><?php esc_html_e( 'About this plugin', 'my-advanced-self-hosted-mail-gateway' ); ?></div>
 			<div class="wpio-panel-body wpio-about-body">
 				<p class="wpio-about-lead">
-					<?php esc_html_e( 'WPMail.io sits between WordPress and the outside world. When active, it replaces wp_mail() so every message lands in a durable local queue first — then rides HTTPS to your gateway instead of relying on SMTP from the web server.', 'my-advanced-self-hosted-mail-gateway' ); ?>
+					<?php esc_html_e( 'WPMail.io sits between WordPress and the outside world. When active, it replaces wp_mail() so every message lands in a local queue first — and then being send to mail gateway over HTTPS API protocol for later delivery.', 'my-advanced-self-hosted-mail-gateway' ); ?>
 				</p>
 				<p class="wpio-about-lead">
-					<?php esc_html_e( 'Data leaves this site only when a live gateway is selected and the plugin is activated. Save or Activate may call the gateway validate API; queued mail is POSTed to /api/send.', 'my-advanced-self-hosted-mail-gateway' ); ?>
-					<a href="<?php echo esc_url( 'https://wpmail.io/privacy.html' ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Privacy', 'my-advanced-self-hosted-mail-gateway' ); ?></a>
-					·
-					<a href="<?php echo esc_url( 'https://wpmail.io/terms.html' ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Terms', 'my-advanced-self-hosted-mail-gateway' ); ?></a>
+					<b><?php esc_html_e( 'Plugin use cases', 'my-advanced-self-hosted-mail-gateway' ); ?></b>
 				</p>
+				
+				<ul class="wpio-about-steps" style="list-style: disc;">
+					<li><?php esc_html_e('Your hosting is blocking outgoing mail connections', 'my-advanced-self-hosted-mail-gateway'); ?></li>
+					<li><?php esc_html_e('You want to route multiple site emails through single outgoing mail host, regardless of Wordpress location', 'my-advanced-self-hosted-mail-gateway'); ?></li>
+					<li><?php esc_html_e('Good for developing and email delivery testing', 'my-advanced-self-hosted-mail-gateway'); ?></li>
+					<li><?php esc_html_e('Extensive delivery and destination options (email, telegram, api, etc)', 'my-advanced-self-hosted-mail-gateway'); ?></li>
+					<li><?php esc_html_e('Centralized logging and archive history', 'my-advanced-self-hosted-mail-gateway'); ?></li>
+				</ul>
+
+				
 				<?php if ( is_multisite() ) : ?>
+				<p class="wpio-about-foot">
 					<p class="wpio-about-lead">
 						<?php esc_html_e( 'On Multisite this plugin is network-activated. Each site has its own API keys, local mail queue, and Tools settings screen.', 'my-advanced-self-hosted-mail-gateway' ); ?>
 					</p>
-				<?php endif; ?>
-				<ol class="wpio-about-steps">
-					<li><strong><?php esc_html_e( 'Intercept', 'my-advanced-self-hosted-mail-gateway' ); ?></strong> — <?php esc_html_e( 'WordPress hands off to the plugin; the full payload is stored in the site\'s wpmail_io_log table.', 'my-advanced-self-hosted-mail-gateway' ); ?></li>
-					<li><strong><?php esc_html_e( 'Queue', 'my-advanced-self-hosted-mail-gateway' ); ?></strong> — <?php esc_html_e( 'On shutdown, one pending row is locked and POSTed to /api/send with your site keys.', 'my-advanced-self-hosted-mail-gateway' ); ?></li>
-					<li><strong><?php esc_html_e( 'Relay', 'my-advanced-self-hosted-mail-gateway' ); ?></strong> — <?php esc_html_e( 'The gateway accepts the mail into its own queue; outbound delivery is the gateway worker\'s job.', 'my-advanced-self-hosted-mail-gateway' ); ?></li>
-				</ol>
-				<div class="wpio-about-modes">
-					<div class="wpio-about-mode">
-						<span class="wpio-about-mode-label"><?php esc_html_e( 'Hosted', 'my-advanced-self-hosted-mail-gateway' ); ?></span>
-						<span><?php esc_html_e( 'Point at api.wpmail.io and enter key1 / key2 from the panel.', 'my-advanced-self-hosted-mail-gateway' ); ?></span>
-					</div>
-					<div class="wpio-about-mode">
-						<span class="wpio-about-mode-label"><?php esc_html_e( 'Self-hosted', 'my-advanced-self-hosted-mail-gateway' ); ?></span>
-						<span><?php esc_html_e( 'Same protocol, your hostname — full control of keys, DB, and delivery gateways.', 'my-advanced-self-hosted-mail-gateway' ); ?></span>
-					</div>
-					<div class="wpio-about-mode">
-						<span class="wpio-about-mode-label"><?php esc_html_e( 'Offline', 'my-advanced-self-hosted-mail-gateway' ); ?></span>
-						<span><?php esc_html_e( 'Local queue only. Capture real mail on staging; send nothing until you flip the switch.', 'my-advanced-self-hosted-mail-gateway' ); ?></span>
-					</div>
-				</div>
-				<p class="wpio-about-foot">
-					<?php esc_html_e( 'Inspect the last ten messages below, open any row for headers and body, or browse the full queue. Resend resets a row to new so the next request pushes it again — disabled while offline.', 'my-advanced-self-hosted-mail-gateway' ); ?>
 				</p>
+				<?php endif; ?>
+
 			</div>
 		</div>
 		<?php
@@ -838,64 +978,64 @@ class wpmail_io_wpadmin {
 
 		ob_start();
 		?>
-		<div class="wpio-row" style="margin-top:20px;">
-			<div class="wpio-col-10">
-				<div class="wpio-panel wpio-recent-panel">
-					<div class="wpio-panel-title"><?php esc_html_e( 'Last 10 emails relayed through', 'my-advanced-self-hosted-mail-gateway' ); ?></div>
-					<div class="wpio-panel-body">
-						<table class="wpio-table wpio-recent-table" width="100%">
-							<thead>
+		<div class="wpio-panel wpio-recent-panel">
+			<div class="wpio-panel-title"><?php esc_html_e( 'Recent Emails', 'my-advanced-self-hosted-mail-gateway' ); ?></div>
+			<div class="wpio-panel-body">
+				<div class="wpio-table-scroll">
+					<table class="wpio-table wpio-recent-table widefat">
+						<thead>
+							<tr>
+								<th class="wpio-col-date"><?php esc_html_e( 'Date', 'my-advanced-self-hosted-mail-gateway' ); ?></th>
+								<th class="wpio-col-subject"><?php esc_html_e( 'Subject', 'my-advanced-self-hosted-mail-gateway' ); ?></th>
+								<th class="wpio-col-recipient"><?php esc_html_e( 'Recipient', 'my-advanced-self-hosted-mail-gateway' ); ?></th>
+								<th class="wpio-col-status"><?php esc_html_e( 'Status', 'my-advanced-self-hosted-mail-gateway' ); ?></th>
+								<th class="wpio-col-gateway"><?php esc_html_e( 'Gateway', 'my-advanced-self-hosted-mail-gateway' ); ?></th>
+								<th class="wpio-col-actions"><?php esc_html_e( 'Actions', 'my-advanced-self-hosted-mail-gateway' ); ?></th>
+							</tr>
+						</thead>
+						<tbody>
+						<?php if ( count( $rows ) === 0 ) : ?>
+							<tr><td colspan="6" class="wpio-recent-empty"><?php esc_html_e( 'No emails have been sent through the plugin yet.', 'my-advanced-self-hosted-mail-gateway' ); ?></td></tr>
+						<?php else : ?>
+							<?php foreach ( $rows as $row ) : ?>
+								<?php
+								$email_id     = (int) $row['email_id'];
+								$date_display = ! empty( $row['created_datetime'] ) ? mysql2date( 'H:i:s d.m.Y', $row['created_datetime'] ) : '—';
+								$row_status   = isset( $row['status'] ) ? $row['status'] : '';
+								$row_api      = isset( $row['api_response'] ) ? $row['api_response'] : '';
+								$row_notes    = isset( $row['notes'] ) ? trim( (string) $row['notes'] ) : '';
+								$status_info  = self::format_queue_status( $row_status, $row_api );
+								$gateway_text = self::format_api_response_display( $row_api, $row_status );
+								$view_url     = self::get_admin_url(
+									array(
+										'view'     => 'email',
+										'email_id' => $email_id,
+									)
+								);
+								$subject = isset( $row['subject'] ) ? (string) $row['subject'] : '';
+								$to      = isset( $row['to'] ) ? (string) $row['to'] : '';
+								?>
 								<tr>
-									<th><?php esc_html_e( 'Date', 'my-advanced-self-hosted-mail-gateway' ); ?></th>
-									<th><?php esc_html_e( 'Subject', 'my-advanced-self-hosted-mail-gateway' ); ?></th>
-									<th><?php esc_html_e( 'Recipient', 'my-advanced-self-hosted-mail-gateway' ); ?></th>
-									<th><?php esc_html_e( 'Status', 'my-advanced-self-hosted-mail-gateway' ); ?></th>
-									<th><?php esc_html_e( 'Gateway', 'my-advanced-self-hosted-mail-gateway' ); ?></th>
-									<th><?php esc_html_e( 'Actions', 'my-advanced-self-hosted-mail-gateway' ); ?></th>
+									<td class="wpio-col-date"><?php echo esc_html( $date_display ); ?></td>
+									<td class="wpio-col-subject" title="<?php echo esc_attr( $subject ); ?>"><?php echo esc_html( $subject ); ?></td>
+									<td class="wpio-col-recipient" title="<?php echo esc_attr( $to ); ?>">
+										<?php echo esc_html( $to ); ?>
+										<?php if ( $row_notes !== '' ) : ?>
+											<div class="wpio-queue-notes"><?php echo esc_html( $row_notes ); ?></div>
+										<?php endif; ?>
+									</td>
+									<td class="wpio-col-status"><span class="wpio-status-pill <?php echo esc_attr( $status_info['class'] ); ?>"><?php echo esc_html( $status_info['label'] ); ?></span></td>
+									<td class="wpio-col-gateway"><?php echo esc_html( $gateway_text ); ?></td>
+									<td class="wpio-actions-cell wpio-col-actions"><a href="<?php echo esc_url( $view_url ); ?>"><?php esc_html_e( 'View', 'my-advanced-self-hosted-mail-gateway' ); ?></a></td>
 								</tr>
-							</thead>
-							<tbody>
-							<?php if ( count( $rows ) === 0 ) : ?>
-								<tr><td colspan="6" class="wpio-recent-empty"><?php esc_html_e( 'No emails have been sent through the plugin yet.', 'my-advanced-self-hosted-mail-gateway' ); ?></td></tr>
-							<?php else : ?>
-								<?php foreach ( $rows as $row ) : ?>
-									<?php
-									$email_id     = (int) $row['email_id'];
-									$date_display = ! empty( $row['created_datetime'] ) ? mysql2date( 'H:i:s d.m.Y', $row['created_datetime'] ) : '—';
-									$row_status   = isset( $row['status'] ) ? $row['status'] : '';
-									$row_api      = isset( $row['api_response'] ) ? $row['api_response'] : '';
-									$row_notes    = isset( $row['notes'] ) ? trim( (string) $row['notes'] ) : '';
-									$status_info  = self::format_queue_status( $row_status, $row_api );
-									$gateway_text = self::format_api_response_display( $row_api, $row_status );
-									$view_url     = self::get_admin_url(
-										array(
-											'view'     => 'email',
-											'email_id' => $email_id,
-										)
-									);
-									?>
-									<tr>
-										<td><?php echo esc_html( $date_display ); ?></td>
-										<td><?php echo esc_html( isset( $row['subject'] ) ? $row['subject'] : '' ); ?></td>
-										<td>
-											<?php echo esc_html( isset( $row['to'] ) ? $row['to'] : '' ); ?>
-											<?php if ( $row_notes !== '' ) : ?>
-												<div class="wpio-queue-notes"><?php echo esc_html( $row_notes ); ?></div>
-											<?php endif; ?>
-										</td>
-										<td><span class="<?php echo esc_attr( $status_info['class'] ); ?>"><?php echo esc_html( $status_info['label'] ); ?></span></td>
-										<td><?php echo esc_html( $gateway_text ); ?></td>
-										<td class="wpio-actions-cell"><a href="<?php echo esc_url( $view_url ); ?>"><?php esc_html_e( 'View', 'my-advanced-self-hosted-mail-gateway' ); ?></a></td>
-									</tr>
-								<?php endforeach; ?>
-							<?php endif; ?>
-							</tbody>
-						</table>
-						<div class="wpio-queue-footer" style="display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:12px;">
-							<a class="wpio-btn wpio-btn-lg wpio-btn-primary" href="<?php echo esc_url( self::get_admin_url( array( 'view' => 'queue' ) ) ); ?>"><?php esc_html_e( 'View full mail queue', 'my-advanced-self-hosted-mail-gateway' ); ?></a>
-							<?php echo self::render_queue_action_buttons( '' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in helper. ?>
-						</div>
-					</div>
+							<?php endforeach; ?>
+						<?php endif; ?>
+						</tbody>
+					</table>
+				</div>
+				<div class="wpio-queue-footer">
+					<a class="wpio-btn wpio-btn-lg wpio-btn-primary" href="<?php echo esc_url( self::get_admin_url( array( 'view' => 'queue' ) ) ); ?>"><?php esc_html_e( 'View full mail queue', 'my-advanced-self-hosted-mail-gateway' ); ?></a>
+					<?php echo self::render_queue_action_buttons( '' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in helper. ?>
 				</div>
 			</div>
 		</div>
@@ -1014,24 +1154,25 @@ class wpmail_io_wpadmin {
 
 		ob_start();
 		?>
-		<h1><?php esc_html_e( 'Mail queue', 'my-advanced-self-hosted-mail-gateway' ); ?></h1>
-		<?php echo self::get_queue_cleared_notice_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in helper. ?>
-		<p class="wpio-back-link"><a href="<?php echo esc_url( $back_url ); ?>"><?php esc_html_e( '← Back to Email API settings', 'my-advanced-self-hosted-mail-gateway' ); ?></a></p>
-		<hr>
-		<div class="wpio-row">
-			<div class="wpio-col-10">
-				<div class="wpio-panel wpio-recent-panel">
-					<div class="wpio-panel-title"><?php esc_html_e( 'Full local mail queue', 'my-advanced-self-hosted-mail-gateway' ); ?></div>
-					<div class="wpio-panel-body">
-						<table class="wpio-table wpio-recent-table" width="100%">
+		<div class="wrap wpmail-admin">
+			<div class="wpmail-page-header">
+				<h1 class="wpmail-page-title"><?php esc_html_e( 'Mail queue', 'my-advanced-self-hosted-mail-gateway' ); ?></h1>
+			</div>
+			<?php echo self::get_queue_cleared_notice_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in helper. ?>
+			<p class="wpio-back-link"><a href="<?php echo esc_url( $back_url ); ?>"><?php esc_html_e( '← Back to Email API settings', 'my-advanced-self-hosted-mail-gateway' ); ?></a></p>
+			<div class="wpio-panel wpio-recent-panel">
+				<div class="wpio-panel-title"><?php esc_html_e( 'Full local mail queue', 'my-advanced-self-hosted-mail-gateway' ); ?></div>
+				<div class="wpio-panel-body">
+					<div class="wpio-table-scroll">
+						<table class="wpio-table wpio-recent-table widefat">
 							<thead>
 								<tr>
-									<th><?php esc_html_e( 'Date', 'my-advanced-self-hosted-mail-gateway' ); ?></th>
-									<th><?php esc_html_e( 'Subject', 'my-advanced-self-hosted-mail-gateway' ); ?></th>
-									<th><?php esc_html_e( 'Recipient', 'my-advanced-self-hosted-mail-gateway' ); ?></th>
-									<th><?php esc_html_e( 'Status', 'my-advanced-self-hosted-mail-gateway' ); ?></th>
-									<th><?php esc_html_e( 'Gateway', 'my-advanced-self-hosted-mail-gateway' ); ?></th>
-									<th><?php esc_html_e( 'Actions', 'my-advanced-self-hosted-mail-gateway' ); ?></th>
+									<th class="wpio-col-date"><?php esc_html_e( 'Date', 'my-advanced-self-hosted-mail-gateway' ); ?></th>
+									<th class="wpio-col-subject"><?php esc_html_e( 'Subject', 'my-advanced-self-hosted-mail-gateway' ); ?></th>
+									<th class="wpio-col-recipient"><?php esc_html_e( 'Recipient', 'my-advanced-self-hosted-mail-gateway' ); ?></th>
+									<th class="wpio-col-status"><?php esc_html_e( 'Status', 'my-advanced-self-hosted-mail-gateway' ); ?></th>
+									<th class="wpio-col-gateway"><?php esc_html_e( 'Gateway', 'my-advanced-self-hosted-mail-gateway' ); ?></th>
+									<th class="wpio-col-actions"><?php esc_html_e( 'Actions', 'my-advanced-self-hosted-mail-gateway' ); ?></th>
 								</tr>
 							</thead>
 							<tbody>
@@ -1055,52 +1196,54 @@ class wpmail_io_wpadmin {
 											'paged'    => $page,
 										)
 									);
+									$subject = isset( $row['subject'] ) ? (string) $row['subject'] : '';
+									$to      = isset( $row['to'] ) ? (string) $row['to'] : '';
 									?>
 									<tr>
-										<td><?php echo esc_html( $date_display ); ?></td>
-										<td><?php echo esc_html( isset( $row['subject'] ) ? $row['subject'] : '' ); ?></td>
-										<td>
-											<?php echo esc_html( isset( $row['to'] ) ? $row['to'] : '' ); ?>
+										<td class="wpio-col-date"><?php echo esc_html( $date_display ); ?></td>
+										<td class="wpio-col-subject" title="<?php echo esc_attr( $subject ); ?>"><?php echo esc_html( $subject ); ?></td>
+										<td class="wpio-col-recipient" title="<?php echo esc_attr( $to ); ?>">
+											<?php echo esc_html( $to ); ?>
 											<?php if ( $row_notes !== '' ) : ?>
 												<div class="wpio-queue-notes"><?php echo esc_html( $row_notes ); ?></div>
 											<?php endif; ?>
 										</td>
-										<td><span class="<?php echo esc_attr( $status_info['class'] ); ?>"><?php echo esc_html( $status_info['label'] ); ?></span></td>
-										<td><?php echo esc_html( $gateway_text ); ?></td>
-										<td class="wpio-actions-cell"><a href="<?php echo esc_url( $view_url ); ?>"><?php esc_html_e( 'View', 'my-advanced-self-hosted-mail-gateway' ); ?></a></td>
+										<td class="wpio-col-status"><span class="wpio-status-pill <?php echo esc_attr( $status_info['class'] ); ?>"><?php echo esc_html( $status_info['label'] ); ?></span></td>
+										<td class="wpio-col-gateway"><?php echo esc_html( $gateway_text ); ?></td>
+										<td class="wpio-actions-cell wpio-col-actions"><a href="<?php echo esc_url( $view_url ); ?>"><?php esc_html_e( 'View', 'my-advanced-self-hosted-mail-gateway' ); ?></a></td>
 									</tr>
 								<?php endforeach; ?>
 							<?php endif; ?>
 							</tbody>
 						</table>
-						<div class="wpio-queue-footer" style="display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding-top:12px;border-top:1px solid #e7e7e7;">
-							<div class="wpio-queue-footer-left">
-								<?php if ( $total_pages > 1 ) : ?>
-									<div class="wpio-pagination" style="margin-top:0;padding-top:0;border-top:none;">
-										<?php if ( $page > 1 ) : ?>
-											<a class="wpio-page-link" href="<?php echo esc_url( self::get_admin_url( array( 'view' => 'queue', 'paged' => $page - 1 ) ) ); ?>"><?php esc_html_e( '« Previous', 'my-advanced-self-hosted-mail-gateway' ); ?></a>
-										<?php endif; ?>
-										<span class="wpio-page-info">
-											<?php
-											printf(
-												/* translators: 1: current page, 2: total pages, 3: total emails */
-												esc_html__( 'Page %1$s of %2$s (%3$s emails)', 'my-advanced-self-hosted-mail-gateway' ),
-												esc_html( (string) $page ),
-												esc_html( (string) $total_pages ),
-												esc_html( (string) $total )
-											);
-											?>
-										</span>
-										<?php if ( $page < $total_pages ) : ?>
-											<a class="wpio-page-link" href="<?php echo esc_url( self::get_admin_url( array( 'view' => 'queue', 'paged' => $page + 1 ) ) ); ?>"><?php esc_html_e( 'Next »', 'my-advanced-self-hosted-mail-gateway' ); ?></a>
-										<?php endif; ?>
-									</div>
-								<?php elseif ( $total > 0 ) : ?>
-									<div class="wpio-pagination" style="margin-top:0;padding-top:0;border-top:none;"><span class="wpio-page-info"><?php echo esc_html( sprintf( /* translators: %s: email count */ __( '%s emails', 'my-advanced-self-hosted-mail-gateway' ), (string) $total ) ); ?></span></div>
-								<?php endif; ?>
-							</div>
-							<?php echo self::render_queue_action_buttons( 'queue' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in helper. ?>
+					</div>
+					<div class="wpio-queue-footer">
+						<div class="wpio-queue-footer-left">
+							<?php if ( $total_pages > 1 ) : ?>
+								<div class="wpio-pagination">
+									<?php if ( $page > 1 ) : ?>
+										<a class="wpio-page-link" href="<?php echo esc_url( self::get_admin_url( array( 'view' => 'queue', 'paged' => $page - 1 ) ) ); ?>"><?php esc_html_e( '« Previous', 'my-advanced-self-hosted-mail-gateway' ); ?></a>
+									<?php endif; ?>
+									<span class="wpio-page-info">
+										<?php
+										printf(
+											/* translators: 1: current page, 2: total pages, 3: total emails */
+											esc_html__( 'Page %1$s of %2$s (%3$s emails)', 'my-advanced-self-hosted-mail-gateway' ),
+											esc_html( (string) $page ),
+											esc_html( (string) $total_pages ),
+											esc_html( (string) $total )
+										);
+										?>
+									</span>
+									<?php if ( $page < $total_pages ) : ?>
+										<a class="wpio-page-link" href="<?php echo esc_url( self::get_admin_url( array( 'view' => 'queue', 'paged' => $page + 1 ) ) ); ?>"><?php esc_html_e( 'Next »', 'my-advanced-self-hosted-mail-gateway' ); ?></a>
+									<?php endif; ?>
+								</div>
+							<?php elseif ( $total > 0 ) : ?>
+								<div class="wpio-pagination"><span class="wpio-page-info"><?php echo esc_html( sprintf( /* translators: %s: email count */ __( '%s emails', 'my-advanced-self-hosted-mail-gateway' ), (string) $total ) ); ?></span></div>
+							<?php endif; ?>
 						</div>
+						<?php echo self::render_queue_action_buttons( 'queue' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in helper. ?>
 					</div>
 				</div>
 			</div>
@@ -1154,11 +1297,14 @@ class wpmail_io_wpadmin {
 		if ( $email === null ) {
 			ob_start();
 			?>
-			<h1><?php esc_html_e( 'Email detail', 'my-advanced-self-hosted-mail-gateway' ); ?></h1>
-			<p class="wpio-back-link"><a href="<?php echo esc_url( $back_url ); ?>"><?php echo esc_html( $back_label ); ?></a></p>
-			<hr>
-			<?php echo $notice_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-			<div class="wpio-notice wpio-notice-error"><?php esc_html_e( 'Email not found.', 'my-advanced-self-hosted-mail-gateway' ); ?></div>
+			<div class="wrap wpmail-admin">
+				<div class="wpmail-page-header">
+					<h1 class="wpmail-page-title"><?php esc_html_e( 'Email detail', 'my-advanced-self-hosted-mail-gateway' ); ?></h1>
+				</div>
+				<p class="wpio-back-link"><a href="<?php echo esc_url( $back_url ); ?>"><?php echo esc_html( $back_label ); ?></a></p>
+				<?php echo $notice_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+				<div class="wpio-notice wpio-notice-error"><?php esc_html_e( 'Email not found.', 'my-advanced-self-hosted-mail-gateway' ); ?></div>
+			</div>
 			<?php
 			return ob_get_clean();
 		}
@@ -1192,90 +1338,89 @@ class wpmail_io_wpadmin {
 
 		ob_start();
 		?>
-		<h1><?php echo esc_html( sprintf( /* translators: %s: email id */ __( 'Email #%s', 'my-advanced-self-hosted-mail-gateway' ), (string) $email_id ) ); ?></h1>
-		<p class="wpio-back-link"><a href="<?php echo esc_url( $back_url ); ?>"><?php echo esc_html( $back_label ); ?></a></p>
-		<hr>
-		<?php echo $notice_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-		<div class="wpio-row">
-			<div class="wpio-col-10">
-				<div class="wpio-panel wpio-recent-panel">
-					<div class="wpio-panel-title"><?php esc_html_e( 'Email detail', 'my-advanced-self-hosted-mail-gateway' ); ?></div>
-					<div class="wpio-panel-body wpio-email-detail">
-						<div class="wpio-detail-grid">
-							<div class="wpio-detail-item">
-								<div class="wpio-detail-label"><?php esc_html_e( 'Date', 'my-advanced-self-hosted-mail-gateway' ); ?></div>
-								<div><?php echo esc_html( $date_display ); ?></div>
-							</div>
-							<div class="wpio-detail-item">
-								<div class="wpio-detail-label"><?php esc_html_e( 'Status', 'my-advanced-self-hosted-mail-gateway' ); ?></div>
-								<div><span class="<?php echo esc_attr( $status_info['class'] ); ?>"><?php echo esc_html( $status_info['label'] ); ?></span></div>
-							</div>
-							<div class="wpio-detail-item">
-								<div class="wpio-detail-label"><?php esc_html_e( 'Recipient', 'my-advanced-self-hosted-mail-gateway' ); ?></div>
-								<div><?php echo esc_html( isset( $email['to'] ) ? $email['to'] : '' ); ?></div>
-							</div>
-							<div class="wpio-detail-item">
-								<div class="wpio-detail-label"><?php esc_html_e( 'Subject', 'my-advanced-self-hosted-mail-gateway' ); ?></div>
-								<div><?php echo esc_html( isset( $email['subject'] ) ? $email['subject'] : '' ); ?></div>
-							</div>
-							<div class="wpio-detail-item">
-								<div class="wpio-detail-label"><?php esc_html_e( 'Gateway response', 'my-advanced-self-hosted-mail-gateway' ); ?></div>
-								<div><?php echo esc_html( $gateway_text ); ?></div>
-							</div>
-							<div class="wpio-detail-item">
-								<div class="wpio-detail-label"><?php esc_html_e( 'Response time', 'my-advanced-self-hosted-mail-gateway' ); ?></div>
-								<div><?php echo esc_html( $response_at ); ?></div>
-							</div>
-							<div class="wpio-detail-item">
-								<div class="wpio-detail-label"><?php esc_html_e( 'Attachments', 'my-advanced-self-hosted-mail-gateway' ); ?></div>
-								<div><?php echo esc_html( (string) $attachment_count ); ?></div>
-							</div>
-							<?php if ( $email_notes !== '' ) : ?>
-								<div class="wpio-detail-item wpio-detail-item-wide">
-									<div class="wpio-detail-label"><?php esc_html_e( 'Notes', 'my-advanced-self-hosted-mail-gateway' ); ?></div>
-									<div><?php echo esc_html( $email_notes ); ?></div>
-								</div>
-							<?php endif; ?>
+		<div class="wrap wpmail-admin">
+			<div class="wpmail-page-header">
+				<h1 class="wpmail-page-title"><?php echo esc_html( sprintf( /* translators: %s: email id */ __( 'Email #%s', 'my-advanced-self-hosted-mail-gateway' ), (string) $email_id ) ); ?></h1>
+			</div>
+			<p class="wpio-back-link"><a href="<?php echo esc_url( $back_url ); ?>"><?php echo esc_html( $back_label ); ?></a></p>
+			<?php echo $notice_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+			<div class="wpio-panel wpio-recent-panel">
+				<div class="wpio-panel-title"><?php esc_html_e( 'Email detail', 'my-advanced-self-hosted-mail-gateway' ); ?></div>
+				<div class="wpio-panel-body wpio-email-detail">
+					<div class="wpio-detail-grid">
+						<div class="wpio-detail-item">
+							<div class="wpio-detail-label"><?php esc_html_e( 'Date', 'my-advanced-self-hosted-mail-gateway' ); ?></div>
+							<div><?php echo esc_html( $date_display ); ?></div>
 						</div>
+						<div class="wpio-detail-item">
+							<div class="wpio-detail-label"><?php esc_html_e( 'Status', 'my-advanced-self-hosted-mail-gateway' ); ?></div>
+							<div><span class="wpio-status-pill <?php echo esc_attr( $status_info['class'] ); ?>"><?php echo esc_html( $status_info['label'] ); ?></span></div>
+						</div>
+						<div class="wpio-detail-item">
+							<div class="wpio-detail-label"><?php esc_html_e( 'Recipient', 'my-advanced-self-hosted-mail-gateway' ); ?></div>
+							<div><?php echo esc_html( isset( $email['to'] ) ? $email['to'] : '' ); ?></div>
+						</div>
+						<div class="wpio-detail-item">
+							<div class="wpio-detail-label"><?php esc_html_e( 'Subject', 'my-advanced-self-hosted-mail-gateway' ); ?></div>
+							<div><?php echo esc_html( isset( $email['subject'] ) ? $email['subject'] : '' ); ?></div>
+						</div>
+						<div class="wpio-detail-item">
+							<div class="wpio-detail-label"><?php esc_html_e( 'Gateway response', 'my-advanced-self-hosted-mail-gateway' ); ?></div>
+							<div><?php echo esc_html( $gateway_text ); ?></div>
+						</div>
+						<div class="wpio-detail-item">
+							<div class="wpio-detail-label"><?php esc_html_e( 'Response time', 'my-advanced-self-hosted-mail-gateway' ); ?></div>
+							<div><?php echo esc_html( $response_at ); ?></div>
+						</div>
+						<div class="wpio-detail-item">
+							<div class="wpio-detail-label"><?php esc_html_e( 'Attachments', 'my-advanced-self-hosted-mail-gateway' ); ?></div>
+							<div><?php echo esc_html( (string) $attachment_count ); ?></div>
+						</div>
+						<?php if ( $email_notes !== '' ) : ?>
+							<div class="wpio-detail-item wpio-detail-item-wide">
+								<div class="wpio-detail-label"><?php esc_html_e( 'Notes', 'my-advanced-self-hosted-mail-gateway' ); ?></div>
+								<div><?php echo esc_html( $email_notes ); ?></div>
+							</div>
+						<?php endif; ?>
+					</div>
 
-						<div class="wpio-detail-section">
-							<div class="wpio-detail-label"><?php esc_html_e( 'Headers', 'my-advanced-self-hosted-mail-gateway' ); ?></div>
-							<pre class="wpio-email-pre"><?php echo esc_html( $headers !== '' ? $headers : '(none)' ); ?></pre>
-						</div>
+					<div class="wpio-detail-section">
+						<div class="wpio-detail-label"><?php esc_html_e( 'Headers', 'my-advanced-self-hosted-mail-gateway' ); ?></div>
+						<pre class="wpio-email-pre"><?php echo esc_html( $headers !== '' ? $headers : '(none)' ); ?></pre>
+					</div>
 
-						<div class="wpio-detail-section">
-							<div class="wpio-detail-label"><?php echo esc_html( $message_label ); ?></div>
-							<pre class="wpio-email-pre"><?php echo esc_html( $message ); ?></pre>
-						</div>
+					<div class="wpio-detail-section">
+						<div class="wpio-detail-label"><?php echo esc_html( $message_label ); ?></div>
+						<pre class="wpio-email-pre"><?php echo esc_html( $message ); ?></pre>
+					</div>
 
-						<div class="wpio-detail-actions">
-							<a class="wpio-btn wpio-btn-lg wpio-btn-back-icon" href="<?php echo esc_url( $back_url ); ?>" title="<?php echo esc_attr( $back_label ); ?>" aria-label="<?php echo esc_attr( $back_label ); ?>">←</a>
-							<?php if ( $can_resend ) : ?>
-								<form method="post" action="" class="wpio-resend-form">
-									<input type="hidden" name="wpmail_io_action" value="resend_email">
-									<input type="hidden" name="email_id" value="<?php echo esc_attr( (string) $email_id ); ?>">
-									<input type="hidden" name="from" value="<?php echo esc_attr( $from_queue ? 'queue' : '' ); ?>">
-									<input type="hidden" name="paged" value="<?php echo esc_attr( (string) $queue_page ); ?>">
-									<input type="hidden" name="_wpnonce" value="<?php echo esc_attr( wp_create_nonce( 'wp-mail-io-resend' ) ); ?>">
-									<button type="submit" class="wpio-btn wpio-btn-lg wpio-btn-primary"><?php esc_html_e( 'Resend', 'my-advanced-self-hosted-mail-gateway' ); ?></button>
-								</form>
-								<span class="wpio-detail-actions-sep" aria-hidden="true"></span>
-								<form method="post" action="" class="wpio-forward-form">
-									<input type="hidden" name="wpmail_io_action" value="forward_email">
-									<input type="hidden" name="email_id" value="<?php echo esc_attr( (string) $email_id ); ?>">
-									<input type="hidden" name="from" value="<?php echo esc_attr( $from_queue ? 'queue' : '' ); ?>">
-									<input type="hidden" name="paged" value="<?php echo esc_attr( (string) $queue_page ); ?>">
-									<input type="hidden" name="_wpnonce" value="<?php echo esc_attr( wp_create_nonce( 'wp-mail-io-forward' ) ); ?>">
-									<label class="screen-reader-text" for="wpio-forward-to"><?php esc_html_e( 'Forward to email address', 'my-advanced-self-hosted-mail-gateway' ); ?></label>
-									<input type="email" name="forward_to" id="wpio-forward-to" class="wpio-forward-input" value="" placeholder="<?php esc_attr_e( 'Forward to…', 'my-advanced-self-hosted-mail-gateway' ); ?>" required>
-									<button type="submit" class="wpio-btn wpio-btn-lg wpio-btn-secondary"><?php esc_html_e( 'Forward', 'my-advanced-self-hosted-mail-gateway' ); ?></button>
-								</form>
-							<?php elseif ( $is_offline ) : ?>
-								<div class="wpio-notice wpio-notice-warning wpio-detail-actions-notice"><?php esc_html_e( 'Resend and Forward are unavailable while the plugin is in offline mode.', 'my-advanced-self-hosted-mail-gateway' ); ?></div>
-							<?php else : ?>
-								<div class="wpio-notice wpio-notice-warning wpio-detail-actions-notice"><?php esc_html_e( 'Resend and Forward are unavailable while the plugin is inactive.', 'my-advanced-self-hosted-mail-gateway' ); ?></div>
-							<?php endif; ?>
-						</div>
+					<div class="wpio-detail-actions">
+						<a class="wpio-btn wpio-btn-lg wpio-btn-back-icon" href="<?php echo esc_url( $back_url ); ?>" title="<?php echo esc_attr( $back_label ); ?>" aria-label="<?php echo esc_attr( $back_label ); ?>">←</a>
+						<?php if ( $can_resend ) : ?>
+							<form method="post" action="" class="wpio-resend-form">
+								<input type="hidden" name="wpmail_io_action" value="resend_email">
+								<input type="hidden" name="email_id" value="<?php echo esc_attr( (string) $email_id ); ?>">
+								<input type="hidden" name="from" value="<?php echo esc_attr( $from_queue ? 'queue' : '' ); ?>">
+								<input type="hidden" name="paged" value="<?php echo esc_attr( (string) $queue_page ); ?>">
+								<input type="hidden" name="_wpnonce" value="<?php echo esc_attr( wp_create_nonce( 'wp-mail-io-resend' ) ); ?>">
+								<button type="submit" class="wpio-btn wpio-btn-lg wpio-btn-primary"><?php esc_html_e( 'Resend', 'my-advanced-self-hosted-mail-gateway' ); ?></button>
+							</form>
+							<span class="wpio-detail-actions-sep" aria-hidden="true"></span>
+							<form method="post" action="" class="wpio-forward-form">
+								<input type="hidden" name="wpmail_io_action" value="forward_email">
+								<input type="hidden" name="email_id" value="<?php echo esc_attr( (string) $email_id ); ?>">
+								<input type="hidden" name="from" value="<?php echo esc_attr( $from_queue ? 'queue' : '' ); ?>">
+								<input type="hidden" name="paged" value="<?php echo esc_attr( (string) $queue_page ); ?>">
+								<input type="hidden" name="_wpnonce" value="<?php echo esc_attr( wp_create_nonce( 'wp-mail-io-forward' ) ); ?>">
+								<label class="screen-reader-text" for="wpio-forward-to"><?php esc_html_e( 'Forward to email address', 'my-advanced-self-hosted-mail-gateway' ); ?></label>
+								<input type="email" name="forward_to" id="wpio-forward-to" class="wpio-forward-input" value="" placeholder="<?php esc_attr_e( 'Forward to…', 'my-advanced-self-hosted-mail-gateway' ); ?>" required>
+								<button type="submit" class="wpio-btn wpio-btn-lg wpio-btn-secondary"><?php esc_html_e( 'Forward', 'my-advanced-self-hosted-mail-gateway' ); ?></button>
+							</form>
+						<?php elseif ( $is_offline ) : ?>
+							<div class="wpio-notice wpio-notice-warning wpio-detail-actions-notice"><?php esc_html_e( 'Resend and Forward are unavailable while the plugin is in offline mode.', 'my-advanced-self-hosted-mail-gateway' ); ?></div>
+						<?php else : ?>
+							<div class="wpio-notice wpio-notice-warning wpio-detail-actions-notice"><?php esc_html_e( 'Resend and Forward are unavailable while the plugin is inactive.', 'my-advanced-self-hosted-mail-gateway' ); ?></div>
+						<?php endif; ?>
 					</div>
 				</div>
 			</div>

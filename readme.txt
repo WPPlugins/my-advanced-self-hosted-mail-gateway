@@ -1,26 +1,22 @@
 === My advanced self hosted mail gateway ===
 Contributors: anton.aleksandrov
 Donate link: https://wpmail.io/
-Tags: email, smtp, api, mail, gateway
+Tags: smtp, api, wpmail, mail, gateway
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 0.1.8
+Stable tag: 0.1.9
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
-Send WordPress email through an HTTP API gateway instead of local SMTP, with a per-site local queue and delivery history.
+Send WordPress email through an HTTP API gateway instead of local SMTP, with a per-site local queue and delivery history. Host centralized mail gateway yourself and connect multiple Wordpress sites through it.
 
 == Description ==
 
-My advanced self hosted mail gateway replaces WordPress `wp_mail()` when activated so outbound messages are stored in a durable local queue first, then delivered over HTTPS to your email gateway.
+My advanced self hosted mail gateway replaces WordPress `wp_mail()` when activated so outbound messages are stored in a local queue first, then delivered over HTTPS to your email gateway. This approach is mainly ment to help those, who have their outgoing mail being blocked or requires central source of outgoing emails.
 
-When you select a live gateway (hosted api.wpmail.io or a self-hosted hostname) and activate the plugin, the plugin transmits email data — recipients, subject, body, headers, and attachments — together with your API keys over HTTPS to that gateway so mail can be relayed. Saving settings or activating the plugin may call the gateway validate endpoint to verify your keys. Offline mode keeps messages only in your WordPress database and does not contact a remote gateway.
+Email gateway can then have one or more gateways for your outgoing emails - deliver them through other SMTP service, push to another API or deliver as a message in Telegram. More gateway types to come. A no-delivery gateway is a great option, if you want to just test outgoing email in your Wordpress without actually sending anything. 
 
-Service documentation:
-
-* Privacy: https://wpmail.io/privacy.html
-* Terms of Use: https://wpmail.io/terms.html
 
 Features:
 
@@ -30,6 +26,12 @@ Features:
 * Multisite support: network-activate once; each subsite keeps its own keys, queue, and settings
 * Resend failed or previously sent messages when a live gateway is configured
 * Forward a queued message to another recipient (creates a new queue row; original history kept)
+
+Service documentation:
+
+* Privacy: https://wpmail.io/privacy.html
+* Terms of Use: https://wpmail.io/terms.html
+
 
 == Installation ==
 
@@ -66,6 +68,9 @@ More information:
 * https://wpmail.io/terms.html
 
 == Changelog ==
+
+= 0.1.9 =
+* Minor text and visual changes.
 
 = 0.1.8 =
 * Require WordPress 6.2+ and escape custom table names with $wpdb->prepare( '%i' ).

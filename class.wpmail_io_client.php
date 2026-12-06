@@ -380,6 +380,28 @@ class wpmail_io_client {
 	}
 
 	/**
+	 * Count locally pending queue rows (new / sending / retry).
+	 *
+	 * Local DB only — no remote gateway request.
+	 *
+	 * @return int
+	 */
+	public static function get_pending_queue_count() {
+		global $wpdb;
+		$table = self::db_table_name();
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom mail queue table; must read live rows.
+		$count = (int) $wpdb->get_var(
+			$wpdb->prepare(
+				"SELECT COUNT(*) FROM %i WHERE status IN ('new', 'sending', 'retry')",
+				$table
+			)
+		);
+
+		return max( 0, $count );
+	}
+
+	/**
 	 * Delete every row from the current site's mail queue.
 	 *
 	 * @return int Number of rows deleted.
